@@ -47,19 +47,31 @@ export default function ActiveRoutePanel({ route, visitedIds, currentPoiIdx, onP
       </div>
 
       {/* Next stop banner */}
-      {currentPoi && (
-        <div
-          className="mx-3 mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 flex items-center gap-3 cursor-pointer hover:bg-amber-500/20 transition-all flex-shrink-0"
-          onClick={() => onPoiClick(currentPoi, currentPoiIdx)}
-        >
-          <Navigation className="w-4 h-4 text-amber-400 flex-shrink-0" />
-          <div className="flex-1 min-w-0">
-            <p className="text-amber-400 text-xs font-bold uppercase tracking-wide">Próximo destino</p>
-            <p className="text-white font-black text-sm truncate">{currentPoi.name}</p>
+      {currentPoi && (() => {
+        const dist = userPos ? haversine(userPos.lat, userPos.lng, currentPoi.lat, currentPoi.lng) : null;
+        const eta = dist !== null ? calcETA(dist, travelMode || 'walking') : null;
+        const distLabel = dist !== null ? (dist < 1000 ? `${Math.round(dist)}m` : `${(dist / 1000).toFixed(1)}km`) : null;
+        return (
+          <div
+            className="mx-3 mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 flex items-center gap-3 cursor-pointer hover:bg-amber-500/20 transition-all flex-shrink-0"
+            onClick={() => onPoiClick(currentPoi, currentPoiIdx)}
+          >
+            <Navigation className="w-4 h-4 text-amber-400 flex-shrink-0" />
+            <div className="flex-1 min-w-0">
+              <p className="text-amber-400 text-xs font-bold uppercase tracking-wide">Próximo destino</p>
+              <p className="text-white font-black text-sm truncate">{currentPoi.name}</p>
+              {eta && (
+                <div className="flex items-center gap-2 mt-0.5">
+                  <Clock className="w-3 h-3 text-blue-400" />
+                  <span className="text-blue-400 text-xs font-semibold">{eta}</span>
+                  {distLabel && <span className="text-gray-600 text-xs">· {distLabel}</span>}
+                </div>
+              )}
+            </div>
+            <ChevronRight className="w-4 h-4 text-amber-500 flex-shrink-0" />
           </div>
-          <ChevronRight className="w-4 h-4 text-amber-500 flex-shrink-0" />
-        </div>
-      )}
+        );
+      })()}
 
       {/* POI list */}
       <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1.5">
