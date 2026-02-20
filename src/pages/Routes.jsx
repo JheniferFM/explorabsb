@@ -173,14 +173,21 @@ export default function Routes() {
           </div>
         )}
 
-        {/* Notification */}
+        {/* Next POI notification */}
         <RouteNotification
           poi={notifPoi}
           poiIdx={selectedPoiIdx ?? currentPoiIdx}
-          total={activeRoute.pois.length}
+          total={activePois.length}
           visible={notification}
           onDismiss={() => setNotification(false)}
           onViewDetails={() => { setShowDetail(true); setNotification(false); setSelectedPoi(notifPoi); }}
+        />
+
+        {/* Proximity alert (geo-triggered) */}
+        <ProximityAlert
+          alert={proximityAlert}
+          onDismiss={() => setProximityAlert(null)}
+          onCheckIn={(poi) => { setSelectedPoi(poi); setProximityAlert(null); setShowCheckIn(true); }}
         />
 
         {/* POI Detail Sheet */}
@@ -190,7 +197,7 @@ export default function Routes() {
             isVisited={visitedIds.has(selectedPoi.id)}
             isWishlisted={false}
             onClose={() => setShowDetail(false)}
-            onCheckIn={() => handleCheckInOpen(selectedPoi)}
+            onCheckIn={() => handleCheckInOpen()}
             onToggleWishlist={() => {}}
           />
         )}
@@ -203,6 +210,19 @@ export default function Routes() {
             onSuccess={handleCheckInSuccess}
           />
         )}
+      </div>
+    );
+  }
+
+  // Start Route Modal
+  if (pendingRoute) {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-5">
+        <StartRouteModal
+          route={pendingRoute}
+          onClose={() => setPendingRoute(null)}
+          onStart={handleConfirmStart}
+        />
       </div>
     );
   }
