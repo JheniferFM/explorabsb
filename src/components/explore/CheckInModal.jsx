@@ -173,9 +173,20 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
           <div className="text-2xl mb-2">{axis.icon}</div>
           <h2 className="text-white font-black text-xl leading-tight">{poi.name}</h2>
           <p className="text-white/70 text-xs mt-1">{poi.mission}</p>
-          <div className="flex items-center gap-1 mt-2">
-            <Zap className="w-3.5 h-3.5 text-yellow-300" />
-            <span className="text-yellow-200 font-bold text-sm">+{poi.tokens} BSB ao completar</span>
+          <div className="flex items-center justify-between mt-2">
+            <div className="flex items-center gap-1">
+              <Zap className="w-3.5 h-3.5 text-yellow-300" />
+              <span className="text-yellow-200 font-bold text-sm">+{poi.tokens} BSB ao completar</span>
+            </div>
+            {hasAR && (
+              <button
+                onClick={() => setShowAR(true)}
+                className="flex items-center gap-1.5 bg-black/30 hover:bg-black/50 text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/20 transition-all"
+              >
+                <Scan className="w-3.5 h-3.5 text-amber-300" />
+                <span className="text-amber-300">AR</span>
+              </button>
+            )}
           </div>
         </div>
 
