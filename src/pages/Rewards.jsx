@@ -18,6 +18,7 @@ export default function Rewards() {
   const [claimedRewards, setClaimedRewards] = useState([]);
   const [filter, setFilter] = useState('all');
   const [selectedReward, setSelectedReward] = useState(null);
+  const [qrClaimed, setQrClaimed] = useState(null);
   const [refreshCount, setRefreshCount] = useState(0);
 
   useEffect(() => {
