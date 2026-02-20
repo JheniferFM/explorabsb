@@ -134,6 +134,36 @@ export default function Rewards() {
         ))}
       </div>
 
+      {/* Claimed Coupons Section */}
+      {filter === 'claimed' && claimedRewards.filter(r => r.reward_type === 'real' && r.coupon_code).length > 0 && (
+        <div>
+          <h2 className="text-white font-black text-base mb-3 flex items-center gap-2">
+            <QrCode className="w-4 h-4 text-amber-400" /> Seus Cupons
+          </h2>
+          <div className="space-y-2">
+            {claimedRewards.filter(r => r.reward_type === 'real' && r.coupon_code).map(r => (
+              <button
+                key={r.id}
+                onClick={() => setQrClaimed(r)}
+                className="w-full card-glass rounded-2xl border border-amber-500/20 p-4 flex items-center gap-3 hover:border-amber-500/40 transition-all text-left"
+              >
+                <div className="w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center text-xl flex-shrink-0">
+                  {r.reward_icon || '🎁'}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-white font-bold text-sm truncate">{r.reward_title}</p>
+                  {r.partner_name && <p className="text-gray-500 text-xs">{r.partner_name}</p>}
+                  <p className="text-amber-500 font-black text-xs tracking-widest mt-0.5">{r.coupon_code}</p>
+                </div>
+                <div className="flex-shrink-0">
+                  <QrCode className="w-6 h-6 text-amber-400" />
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Redeem Modal */}
       {selectedReward && (
         <RedeemModal
@@ -142,6 +172,7 @@ export default function Rewards() {
           onSuccess={handleRedeemSuccess}
         />
       )}
+      {qrClaimed && <CouponQRModal claimed={qrClaimed} onClose={() => setQrClaimed(null)} />}
     </div>
   );
 }
