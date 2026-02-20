@@ -47,24 +47,26 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
+import Challenges from './pages/Challenges';
 import Home from './pages/Home';
+import Leaderboard from './pages/Leaderboard';
 import Missions from './pages/Missions';
+import Partners from './pages/Partners';
 import Profile from './pages/Profile';
 import Rewards from './pages/Rewards';
-import Partners from './pages/Partners';
-import Leaderboard from './pages/Leaderboard';
-import Challenges from './pages/Challenges';
+import Landing from './pages/Landing';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
+    "Challenges": Challenges,
     "Home": Home,
+    "Leaderboard": Leaderboard,
     "Missions": Missions,
+    "Partners": Partners,
     "Profile": Profile,
     "Rewards": Rewards,
-    "Partners": Partners,
-    "Leaderboard": Leaderboard,
-    "Challenges": Challenges,
+    "Landing": Landing,
 }
 
 export const pagesConfig = {
