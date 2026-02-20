@@ -65,7 +65,7 @@ export default function Layout({ children, currentPageName }) {
       <EmojiCursor />
 
       <style>{`
-        * { box-sizing: border-box; }
+        * { box-sizing: border-box; cursor: none !important; }
         body { background: #030712; overflow-x: hidden; }
         .gradient-text {
           background: linear-gradient(135deg, #F59E0B, #7C3AED);
