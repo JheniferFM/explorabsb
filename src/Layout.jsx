@@ -23,8 +23,28 @@ export default function Layout({ children, currentPageName }) {
     }).catch(() => {});
   }, [currentPageName]);
 
+  const isLanding = currentPageName === 'Landing';
+  if (isLanding) return <>{children}</>;
+
+  const BSB_IMG = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69989d224cb7d6390e709599/d840dbb27_FotoBrasilia.jpg';
+
   return (
-    <div className="min-h-screen bg-gray-950 text-white font-sans">
+    <div className="min-h-screen bg-gray-950 text-white font-sans" style={{ cursor: 'none' }}>
+      {/* Persistent background image with gradient */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0"
+        style={{
+          backgroundImage: `url(${BSB_IMG})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center top',
+          opacity: 0.07,
+        }}
+      />
+      <div className="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-gray-950/60 via-gray-950/80 to-gray-950" />
+
+      {/* Global emoji cursor */}
+      <EmojiCursor />
+
       <style>{`
         * { box-sizing: border-box; }
         body { background: #030712; overflow-x: hidden; }
