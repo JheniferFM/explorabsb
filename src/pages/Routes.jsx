@@ -15,12 +15,16 @@ import { Map, List, Zap, Route } from 'lucide-react';
 export default function Routes() {
   const [checkIns, setCheckIns] = useState([]);
   const [activeRoute, setActiveRoute] = useState(null);
-  const [view, setView] = useState('map'); // 'map' | 'list'
+  const [activePois, setActivePois] = useState([]); // possibly reordered
+  const [travelMode, setTravelMode] = useState('walking');
+  const [view, setView] = useState('map');
   const [selectedPoi, setSelectedPoi] = useState(null);
   const [selectedPoiIdx, setSelectedPoiIdx] = useState(null);
   const [showDetail, setShowDetail] = useState(false);
   const [showCheckIn, setShowCheckIn] = useState(false);
   const [notification, setNotification] = useState(false);
+  const [proximityAlert, setProximityAlert] = useState(null);
+  const [pendingRoute, setPendingRoute] = useState(null); // route waiting for start modal
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
@@ -29,18 +33,40 @@ export default function Routes() {
 
   const visitedIds = new Set(checkIns.map((c) => c.poi_id));
 
-  // For a route, find index of first unvisited POI
-  const getNextPoiIdx = (route) => {
-    const idx = route.pois.findIndex((p) => !visitedIds.has(p.id));
-    return idx === -1 ? route.pois.length - 1 : idx;
+  // Geo hook
+  const { userPos, geoError, requestNotifPermission, sendBrowserNotif } = useRouteGeo({
+    activeRoute: activeRoute ? { ...activeRoute, pois: activePois } : null,
+    visitedIds,
+    onProximityAlert: ({ poi, distance }) => {
+      setProximityAlert({ poi, distance });
+      sendBrowserNotif(
+        `📍 Você está perto de ${poi.name}!`,
+        `A apenas ${distance}m — faça o check-in e ganhe +${poi.tokens} BSB.`
+      );
+    },
+  });
+
+  const getNextPoiIdx = (pois) => {
+    const idx = pois.findIndex((p) => !visitedIds.has(p.id));
+    return idx === -1 ? pois.length - 1 : idx;
   };
 
+  // Show start modal first
   const handleStartRoute = (route) => {
-    setActiveRoute(route);
+    setPendingRoute(route);
+  };
+
+  // Called from StartRouteModal with options
+  const handleConfirmStart = (route, { sortedPois, travelMode: mode, userPos: pos }) => {
+    const pois = sortedPois && sortedPois.length ? sortedPois : route.pois;
+    setActiveRoute({ ...route, pois });
+    setActivePois(pois);
+    setTravelMode(mode || 'walking');
+    setPendingRoute(null);
     setView('map');
-    // Show notification for first unvisited poi
-    const idx = getNextPoiIdx(route);
-    if (idx < route.pois.length) {
+    requestNotifPermission();
+    const idx = pois.findIndex((p) => !visitedIds.has(p.id));
+    if (idx !== -1) {
       setSelectedPoiIdx(idx);
       setTimeout(() => setNotification(true), 800);
     }
