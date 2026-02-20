@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Zap, Trophy, MapPin, Camera, Mic, Video, FileText, Instagram, User } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { POIS, AXES, SDG_INFO } from '../components/shared/poisData';
+import LevelBadge from '../components/gamification/LevelBadge';
 
 export default function Profile() {
   const [user, setUser] = useState(null);
