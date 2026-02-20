@@ -111,11 +111,18 @@ export default function ActiveRoutePanel({ route, visitedIds, currentPoiIdx, onP
                 <p className="text-gray-600 text-xs truncate">{axis.name}</p>
               </div>
 
-              <div className="flex items-center gap-1 flex-shrink-0">
-                <Zap className={`w-3 h-3 ${isVisited ? 'text-emerald-400' : 'text-amber-500'}`} />
-                <span className={`text-xs font-bold ${isVisited ? 'text-emerald-400' : 'text-amber-500'}`}>
-                  {poi.tokens}
-                </span>
+              <div className="flex flex-col items-end gap-0.5 flex-shrink-0">
+                {!isVisited && userPos && (() => {
+                  const d = haversine(userPos.lat, userPos.lng, poi.lat, poi.lng);
+                  const e = calcETA(d, travelMode || 'walking');
+                  return <span className="text-blue-400 text-xs font-semibold">{e}</span>;
+                })()}
+                <div className="flex items-center gap-1">
+                  <Zap className={`w-3 h-3 ${isVisited ? 'text-emerald-400' : 'text-amber-500'}`} />
+                  <span className={`text-xs font-bold ${isVisited ? 'text-emerald-400' : 'text-amber-500'}`}>
+                    {poi.tokens}
+                  </span>
+                </div>
               </div>
             </button>
           );
