@@ -146,6 +146,22 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
     );
   }
 
+  if (showAR) {
+    return (
+      <>
+        <AROverlay
+          poi={poi}
+          onClose={() => setShowAR(false)}
+          onCheckInSuccess={() => { setShowAR(false); setArSuccess(true); onSuccess?.(); }}
+        />
+      </>
+    );
+  }
+
+  if (arSuccess) {
+    return <ARSuccessModal poi={poi} onClose={onClose} />;
+  }
+
   return (
     <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-end justify-center p-4">
       <div className="w-full max-w-md card-glass rounded-3xl border border-white/10 overflow-hidden">
