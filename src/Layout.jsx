@@ -43,8 +43,6 @@ export default function Layout({ children, currentPageName }) {
       />
       <div className="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-gray-950/60 via-gray-950/80 to-gray-950" />
 
-      {/* Global emoji cursor */}
-      <EmojiCursor />
 
       <style>{`
         * { box-sizing: border-box; cursor: none !important; }
