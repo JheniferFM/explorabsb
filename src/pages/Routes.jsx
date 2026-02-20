@@ -74,7 +74,9 @@ export default function Routes() {
 
   const handleExitRoute = () => {
     setActiveRoute(null);
+    setActivePois([]);
     setNotification(false);
+    setProximityAlert(null);
     setShowDetail(false);
     setShowCheckIn(false);
     setSelectedPoi(null);
@@ -82,12 +84,13 @@ export default function Routes() {
 
   const handlePoiClick = (poi, idx) => {
     setSelectedPoi(poi);
-    setSelectedPoiIdx(idx ?? getNextPoiIdx(activeRoute));
+    setSelectedPoiIdx(idx ?? getNextPoiIdx(activePois));
     setShowDetail(true);
     setNotification(false);
+    setProximityAlert(null);
   };
 
-  const handleCheckInOpen = (poi) => {
+  const handleCheckInOpen = () => {
     setShowDetail(false);
     setShowCheckIn(true);
   };
@@ -96,11 +99,10 @@ export default function Routes() {
     setRefreshKey((k) => k + 1);
     setShowCheckIn(false);
     setShowDetail(false);
-    // Advance to next POI notification
     if (activeRoute) {
       setTimeout(() => {
         const updatedVisited = new Set([...visitedIds, selectedPoi?.id]);
-        const nextIdx = activeRoute.pois.findIndex((p) => !updatedVisited.has(p.id));
+        const nextIdx = activePois.findIndex((p) => !updatedVisited.has(p.id));
         if (nextIdx !== -1) {
           setSelectedPoiIdx(nextIdx);
           setNotification(true);
