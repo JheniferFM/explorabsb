@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Zap, Gift, Star, CheckCircle2, Trophy } from 'lucide-react';
+import { Zap, Gift, Star, Trophy, QrCode } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { REWARDS_CATALOG } from '../components/rewards/rewardsData';
 import RewardCard from '../components/rewards/RewardCard';
 import RedeemModal from '../components/rewards/RedeemModal';
+import CouponQRModal from '../components/rewards/CouponQRModal';
 
 const FILTER_TABS = [
   { id: 'all', label: 'Todos' },
