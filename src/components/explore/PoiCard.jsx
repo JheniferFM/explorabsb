@@ -44,6 +44,12 @@ export default function PoiCard({ poi, isVisited, onClick }) {
                 ODS {poi.sdg}
               </span>
             )}
+            {AR_ENABLED_POIS.has(poi.id) && (
+              <div className="flex items-center gap-1 bg-violet-500/10 border border-violet-500/30 rounded-full px-2 py-0.5">
+                <Scan className="w-2.5 h-2.5 text-violet-400" />
+                <span className="text-violet-400 text-xs font-bold">AR</span>
+              </div>
+            )}
             {isVisited && (
               <div className="flex items-center gap-1 text-emerald-400">
                 <CheckCircle2 className="w-3.5 h-3.5" />
