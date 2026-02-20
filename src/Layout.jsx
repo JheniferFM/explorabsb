@@ -29,17 +29,6 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen bg-gray-950 text-white font-sans relative">
-      {/* Persistent background image with gradient */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          backgroundImage: `url(${BSB_IMG})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center top',
-          opacity: 0.07,
-        }}
-      />
-      <div className="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-gray-950/60 via-gray-950/80 to-gray-950" />
 
 
       <style>{`
