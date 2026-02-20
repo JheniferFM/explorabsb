@@ -56,6 +56,7 @@ import Partners from './pages/Partners';
 import Profile from './pages/Profile';
 import Rewards from './pages/Rewards';
 import Explore from './pages/Explore';
+import Routes from './pages/Routes';
 import __Layout from './Layout.jsx';
 
 
@@ -69,6 +70,7 @@ export const PAGES = {
     "Profile": Profile,
     "Rewards": Rewards,
     "Explore": Explore,
+    "Routes": Routes,
 }
 
 export const pagesConfig = {
