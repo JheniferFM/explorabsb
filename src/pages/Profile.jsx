@@ -36,7 +36,7 @@ export default function Profile() {
       <div className="card-glass rounded-3xl p-6 border border-white/10 text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-amber-500/10 to-violet-500/10" />
         <div className="relative">
-          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500 to-violet-600 flex items-center justify-center mx-auto mb-3 text-3xl">
+          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500 to-violet-600 flex items-center justify-center mx-auto mb-3 text-3xl font-black text-white">
             {user?.full_name?.[0] || '?'}
           </div>
           <h2 className="text-white font-black text-xl">{user?.full_name || 'Explorador'}</h2>
