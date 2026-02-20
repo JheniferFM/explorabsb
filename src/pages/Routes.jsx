@@ -139,10 +139,12 @@ export default function Routes() {
         {view === 'map' ? (
           <div className="flex-1 relative overflow-hidden">
             <ActiveRouteMap
-              route={activeRoute}
+              route={{ ...activeRoute, pois: activePois }}
               visitedIds={visitedIds}
               currentPoiIdx={currentPoiIdx}
               onPoiClick={handlePoiClick}
+              userPos={userPos}
+              travelMode={travelMode}
             />
             {/* Overlay panel bottom */}
             <div className="absolute bottom-0 left-0 right-0 bg-gray-950/90 backdrop-blur-md border-t border-white/5 max-h-[38%] overflow-hidden">
