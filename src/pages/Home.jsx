@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Map, Star, Zap, TrendingUp, Trophy, ChevronRight, Flame } from 'lucide-react';
+import { Map, Star, Zap, TrendingUp, Trophy, ChevronRight, Flame, Swords } from 'lucide-react';
+import LevelBadge from '../components/gamification/LevelBadge';
+import { WEEKLY_CHALLENGES, getWeekEnd, formatTimeLeft } from '../components/gamification/challengesData';
 import { base44 } from '@/api/base44Client';
 import { POIS, AXES } from '../components/shared/poisData';
 
