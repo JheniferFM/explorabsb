@@ -26,6 +26,9 @@ export default function Home() {
     return { ...axis, total: axisPois.length, visited };
   });
 
+  const weeklyDoneCount = WEEKLY_CHALLENGES.filter(c => c.evaluate(checkIns) >= c.target).length;
+  const weekTimeLeft = formatTimeLeft(getWeekEnd());
+
   return (
     <div className="max-w-xl mx-auto px-4 py-6 space-y-6">
       {/* Hero */}
