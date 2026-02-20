@@ -78,6 +78,28 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Level Badge */}
+      <LevelBadge tokens={totalTokens} showProgress={true} />
+
+      {/* Weekly challenges teaser */}
+      <Link
+        to={createPageUrl('Challenges')}
+        className="card-glass rounded-2xl p-4 border border-violet-500/20 flex items-center gap-3 hover:border-violet-500/40 transition-all group"
+      >
+        <div className="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-xl flex-shrink-0">⚡</div>
+        <div className="flex-1 min-w-0">
+          <p className="text-white font-bold text-sm">Desafios da Semana</p>
+          <p className="text-gray-500 text-xs">{weeklyDoneCount}/{WEEKLY_CHALLENGES.length} completos · {weekTimeLeft}</p>
+          <div className="h-1.5 bg-gray-800 rounded-full mt-1.5 overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-violet-500 to-blue-500 rounded-full transition-all"
+              style={{ width: `${WEEKLY_CHALLENGES.length ? (weeklyDoneCount / WEEKLY_CHALLENGES.length) * 100 : 0}%` }}
+            />
+          </div>
+        </div>
+        <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-gray-400 transition-colors flex-shrink-0" />
+      </Link>
+
       {/* Stats Row */}
       <div className="grid grid-cols-3 gap-3">
         {[
