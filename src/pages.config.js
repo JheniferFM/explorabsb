@@ -49,12 +49,12 @@
  */
 import Challenges from './pages/Challenges';
 import Home from './pages/Home';
+import Landing from './pages/Landing';
 import Leaderboard from './pages/Leaderboard';
 import Missions from './pages/Missions';
 import Partners from './pages/Partners';
 import Profile from './pages/Profile';
 import Rewards from './pages/Rewards';
-import Landing from './pages/Landing';
 import Explore from './pages/Explore';
 import __Layout from './Layout.jsx';
 
@@ -62,12 +62,12 @@ import __Layout from './Layout.jsx';
 export const PAGES = {
     "Challenges": Challenges,
     "Home": Home,
+    "Landing": Landing,
     "Leaderboard": Leaderboard,
     "Missions": Missions,
     "Partners": Partners,
     "Profile": Profile,
     "Rewards": Rewards,
-    "Landing": Landing,
     "Explore": Explore,
 }
 

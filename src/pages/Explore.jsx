@@ -40,6 +40,7 @@ export default function Explore() {
   }, [refreshKey]);
 
   const visitedIds = new Set(checkIns.map((c) => c.poi_id));
+  const sharedIds = new Set(checkIns.filter((c) => c.instagram_shared).map((c) => c.poi_id));
   const wishlistSet = new Set(wishlist);
 
   const toggleWishlist = useCallback((poiId) => {
@@ -214,9 +215,10 @@ export default function Explore() {
             filteredPois.map((poi) => (
               <div key={poi.id} className="relative">
                 <PoiCard
-                  poi={poi}
-                  isVisited={visitedIds.has(poi.id)}
-                  onClick={handlePoiClick}
+                poi={poi}
+                isVisited={visitedIds.has(poi.id)}
+                isShared={sharedIds.has(poi.id)}
+                onClick={handlePoiClick}
                 />
                 {/* Wishlist button overlay */}
                 <button
