@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Zap, CheckCircle2, ChevronRight, Scan } from 'lucide-react';
+import { Star, Zap, CheckCircle2, ChevronRight, Scan, Instagram } from 'lucide-react';
 import { AXES, SDG_INFO } from '../shared/poisData';
 import { AR_ENABLED_POIS } from '../ar/arContent';
 
@@ -10,7 +10,7 @@ const DIFFICULTY_COLOR = {
   hard: 'text-red-400 bg-red-500/10 border-red-500/20',
 };
 
-export default function PoiCard({ poi, isVisited, onClick }) {
+export default function PoiCard({ poi, isVisited, isShared, onClick }) {
   const axis = AXES[poi.axis] || {};
 
   return (
@@ -54,6 +54,12 @@ export default function PoiCard({ poi, isVisited, onClick }) {
               <div className="flex items-center gap-1 text-emerald-400">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span className="text-xs font-semibold">Visitado</span>
+              </div>
+            )}
+            {isShared && (
+              <div className="flex items-center gap-1 text-pink-400">
+                <Instagram className="w-3 h-3" />
+                <span className="text-xs font-semibold">Compartilhado</span>
               </div>
             )}
           </div>
