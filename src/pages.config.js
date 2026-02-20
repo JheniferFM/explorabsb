@@ -51,6 +51,7 @@ import Home from './pages/Home';
 import Explore from './pages/Explore';
 import Missions from './pages/Missions';
 import Profile from './pages/Profile';
+import Rewards from './pages/Rewards';
 import __Layout from './Layout.jsx';
 
 
@@ -59,6 +60,7 @@ export const PAGES = {
     "Explore": Explore,
     "Missions": Missions,
     "Profile": Profile,
+    "Rewards": Rewards,
 }
 
 export const pagesConfig = {
