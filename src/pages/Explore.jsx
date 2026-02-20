@@ -72,10 +72,13 @@ export default function Explore() {
     setShowDetail(false);
   };
 
-  const handleCheckInSuccess = () => {
+  const handleCheckInSuccess = (result) => {
     setRefreshKey((k) => k + 1);
-    setShowCheckIn(false);
-    setShowDetail(false);
+    // if silent (called mid-modal), keep the modal open
+    if (!result?.silent) {
+      setShowCheckIn(false);
+      setShowDetail(false);
+    }
   };
 
   const stats = {
