@@ -49,6 +49,11 @@ export default function Profile() {
         </div>
       </div>
 
+      {/* Level Badge */}
+      <LevelBadge tokens={totalTokens} showProgress={true} />
+        </div>
+      </div>
+
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3">
         {[
