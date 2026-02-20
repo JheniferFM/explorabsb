@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 
-const BSB_IMG = 'https://images.unsplash.com/photo-1590421958673-a3c36a5b7a71?w=1600&q=80';
+const BSB_IMG = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69989d224cb7d6390e709599/f9fe18e4f_FotoBrasilia.jpg';
 
 export default function Landing() {
   const [clicked, setClicked] = useState(false);
