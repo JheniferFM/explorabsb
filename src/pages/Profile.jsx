@@ -51,8 +51,6 @@ export default function Profile() {
 
       {/* Level Badge */}
       <LevelBadge tokens={totalTokens} showProgress={true} />
-        </div>
-      </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3">
