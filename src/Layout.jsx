@@ -7,9 +7,9 @@ import { base44 } from '@/api/base44Client';
 const navItems = [
   { name: 'Home', label: 'Início', icon: Home, page: 'Home' },
   { name: 'Explore', label: 'Explorar', icon: Map, page: 'Explore' },
-  { name: 'Missions', label: 'Missões', icon: Star, page: 'Missions' },
+  { name: 'Challenges', label: 'Desafios', icon: Swords, page: 'Challenges' },
+  { name: 'Leaderboard', label: 'Placar', icon: Trophy, page: 'Leaderboard' },
   { name: 'Rewards', label: 'Rewards', icon: Gift, page: 'Rewards' },
-  { name: 'Partners', label: 'Parceiros', icon: Handshake, page: 'Partners' },
   { name: 'Profile', label: 'Perfil', icon: User, page: 'Profile' },
 ];
 
