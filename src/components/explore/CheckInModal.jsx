@@ -25,9 +25,12 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [savedCheckIn, setSavedCheckIn] = useState(null);
+  const [showAR, setShowAR] = useState(false);
+  const [arSuccess, setArSuccess] = useState(false);
   const photoRef = useRef();
   const videoRef = useRef();
   const axis = AXES[poi.axis] || {};
+  const hasAR = AR_ENABLED_POIS.has(poi.id);
 
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
