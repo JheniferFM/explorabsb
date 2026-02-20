@@ -53,6 +53,8 @@ import Missions from './pages/Missions';
 import Profile from './pages/Profile';
 import Rewards from './pages/Rewards';
 import Partners from './pages/Partners';
+import Leaderboard from './pages/Leaderboard';
+import Challenges from './pages/Challenges';
 import __Layout from './Layout.jsx';
 
 
@@ -63,6 +65,8 @@ export const PAGES = {
     "Profile": Profile,
     "Rewards": Rewards,
     "Partners": Partners,
+    "Leaderboard": Leaderboard,
+    "Challenges": Challenges,
 }
 
 export const pagesConfig = {
