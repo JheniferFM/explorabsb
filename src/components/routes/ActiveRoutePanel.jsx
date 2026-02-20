@@ -3,7 +3,7 @@ import { X, Zap, CheckCircle2, ChevronRight, Navigation, Route, Clock } from 'lu
 import { AXES } from '../shared/poisData';
 import { haversine, calcETA } from './useRouteGeo';
 
-export default function ActiveRoutePanel({ route, visitedIds, currentPoiIdx, onPoiClick, onExit }) {
+export default function ActiveRoutePanel({ route, visitedIds, currentPoiIdx, onPoiClick, onExit, userPos, travelMode }) {
   const totalTokens = route.pois.reduce((s, p) => s + (p.tokens || 0), 0);
   const earnedTokens = route.pois
     .filter((p) => visitedIds.has(p.id))
