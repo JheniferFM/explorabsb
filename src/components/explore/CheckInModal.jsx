@@ -126,22 +126,47 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
           <h2 className="text-white font-black text-2xl mb-1">Check-in Feito!</h2>
           <p className="text-gray-400 text-sm mb-5">Você explorou <span className="text-white font-bold">{poi.name}</span> com sucesso!</p>
 
-          <div className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 mb-5">
+          {/* Tokens earned */}
+          <div className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 mb-4">
             <div className="flex items-center justify-center gap-2 mb-1">
               <Zap className="w-5 h-5 text-amber-400" />
-              <span className="text-amber-400 font-black text-3xl">+{poi.tokens}</span>
+              <span className="text-amber-400 font-black text-3xl">
+                +{shared ? poi.tokens + SHARE_BONUS : poi.tokens}
+              </span>
             </div>
             <p className="text-amber-600 text-sm font-semibold">Tokens BSB ganhos!</p>
+            {shared && (
+              <p className="text-pink-400 text-xs font-bold mt-1">
+                🎉 +{SHARE_BONUS} bônus por compartilhar!
+              </p>
+            )}
           </div>
 
-          <div className="space-y-3">
-            <button
-              onClick={handleInstagram}
-              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 via-purple-500 to-orange-400 text-white font-bold py-3.5 rounded-2xl hover:brightness-110 transition-all"
-            >
-              <Instagram className="w-5 h-5" />
-              Compartilhar no Instagram
-            </button>
+          {/* Share CTA */}
+          {!shared ? (
+            <div className="bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-orange-400/10 border border-pink-500/20 rounded-2xl p-4 mb-4">
+              <p className="text-white font-bold text-sm text-center mb-1">
+                📸 Compartilhe e ganhe +{SHARE_BONUS} tokens BSB!
+              </p>
+              <p className="text-gray-400 text-xs text-center mb-3">
+                Compartilhe no Instagram Stories e ganhe tokens de bônus.
+              </p>
+              <button
+                onClick={handleInstagram}
+                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 via-purple-500 to-orange-400 text-white font-bold py-3 rounded-xl hover:brightness-110 transition-all"
+              >
+                <Instagram className="w-4 h-4" />
+                Compartilhar no Instagram
+              </button>
+            </div>
+          ) : (
+            <div className="bg-pink-500/10 border border-pink-500/20 rounded-2xl p-3 mb-4 flex items-center gap-2 justify-center">
+              <Instagram className="w-4 h-4 text-pink-400" />
+              <span className="text-pink-300 font-bold text-sm">Compartilhado! Bônus aplicado ✓</span>
+            </div>
+          )}
+
+          <div className="space-y-2">
             <button
               onClick={onClose}
               className="w-full py-3 text-gray-500 font-semibold text-sm hover:text-gray-300 transition-colors"
