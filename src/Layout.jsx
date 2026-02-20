@@ -27,8 +27,6 @@ export default function Layout({ children, currentPageName }) {
   const isLanding = currentPageName === 'Landing';
   if (isLanding) return <>{children}</>;
 
-  const BSB_IMG = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69989d224cb7d6390e709599/d840dbb27_FotoBrasilia.jpg';
-
   return (
     <div className="min-h-screen bg-gray-950 text-white font-sans relative">
       {/* Persistent background image with gradient */}
