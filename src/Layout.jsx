@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Home, Map, Star, User, Compass, Zap, Gift, Handshake, Trophy, Swords } from 'lucide-react';
+import { Home, Map, User, Compass, Zap, Gift, Trophy, Swords, Route } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 const navItems = [
   { name: 'Home', label: 'Início', icon: Home, page: 'Home' },
   { name: 'Explore', label: 'Explorar', icon: Map, page: 'Explore' },
+  { name: 'Routes', label: 'Rotas', icon: Route, page: 'Routes' },
   { name: 'Challenges', label: 'Desafios', icon: Swords, page: 'Challenges' },
-  { name: 'Leaderboard', label: 'Placar', icon: Trophy, page: 'Leaderboard' },
   { name: 'Rewards', label: 'Rewards', icon: Gift, page: 'Rewards' },
   { name: 'Profile', label: 'Perfil', icon: User, page: 'Profile' },
 ];
