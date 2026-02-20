@@ -267,5 +267,15 @@ export default function Routes() {
         ))}
       </div>
     </div>
+
+    {/* Start modal rendered over list */}
+    {pendingRoute && (
+      <StartRouteModal
+        route={pendingRoute}
+        onClose={() => setPendingRoute(null)}
+        onStart={handleConfirmStart}
+      />
+    )}
+  </div>
   );
 }
