@@ -5,8 +5,11 @@ import RouteCard from '../components/routes/RouteCard';
 import ActiveRouteMap from '../components/routes/ActiveRouteMap';
 import ActiveRoutePanel from '../components/routes/ActiveRoutePanel';
 import RouteNotification from '../components/routes/RouteNotification';
+import ProximityAlert from '../components/routes/ProximityAlert';
+import StartRouteModal from '../components/routes/StartRouteModal';
 import PoiDetailSheet from '../components/explore/PoiDetailSheet';
 import CheckInModal from '../components/explore/CheckInModal';
+import { useRouteGeo } from '../components/routes/useRouteGeo';
 import { Map, List, Zap, Route } from 'lucide-react';
 
 export default function Routes() {
