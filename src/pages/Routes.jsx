@@ -115,8 +115,8 @@ export default function Routes() {
 
   // ── ACTIVE ROUTE VIEW ──
   if (activeRoute) {
-    const currentPoiIdx = getNextPoiIdx(activeRoute);
-    const notifPoi = activeRoute.pois[selectedPoiIdx ?? currentPoiIdx];
+    const currentPoiIdx = getNextPoiIdx(activePois);
+    const notifPoi = activePois[selectedPoiIdx ?? currentPoiIdx];
 
     return (
       <div className="flex flex-col h-[calc(100vh-56px-64px)] overflow-hidden">
