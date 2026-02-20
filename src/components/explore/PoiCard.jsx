@@ -1,6 +1,7 @@
 import React from 'react';
-import { Star, Zap, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Star, Zap, CheckCircle2, ChevronRight, Scan } from 'lucide-react';
 import { AXES, SDG_INFO } from '../shared/poisData';
+import { AR_ENABLED_POIS } from '../ar/arContent';
 
 const DIFFICULTY_LABEL = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' };
 const DIFFICULTY_COLOR = {
