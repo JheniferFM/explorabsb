@@ -13,24 +13,6 @@ const navItems = [
   { name: 'Profile', label: 'Perfil', icon: User, page: 'Profile' },
 ];
 
-function EmojiCursor() {
-  const [pos, setPos] = React.useState({ x: -100, y: -100 });
-  React.useEffect(() => {
-    const move = (e) => setPos({ x: e.clientX, y: e.clientY });
-    window.addEventListener('mousemove', move);
-    return () => window.removeEventListener('mousemove', move);
-  }, []);
-  return (
-    <div
-      style={{
-        position: 'fixed', left: pos.x, top: pos.y,
-        transform: 'translate(-50%, -50%)',
-        fontSize: 22, pointerEvents: 'none', zIndex: 99999,
-        lineHeight: 1, userSelect: 'none',
-      }}
-    >📱</div>
-  );
-}
 
 export default function Layout({ children, currentPageName }) {
   const [tokens, setTokens] = useState(0);
