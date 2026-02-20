@@ -27,6 +27,8 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
   const [savedCheckIn, setSavedCheckIn] = useState(null);
   const [showAR, setShowAR] = useState(false);
   const [arSuccess, setArSuccess] = useState(false);
+  const [shared, setShared] = useState(false);
+  const SHARE_BONUS = 15;
   const photoRef = useRef();
   const videoRef = useRef();
   const axis = AXES[poi.axis] || {};
@@ -100,14 +102,20 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
     onSuccess?.(checkIn);
   };
 
-  const handleInstagram = () => {
-    if (savedCheckIn) {
-      base44.entities.CheckIn.update(savedCheckIn.id, { instagram_shared: true });
+  const handleInstagram = async () => {
+    if (savedCheckIn && !shared) {
+      const newTokens = (savedCheckIn.tokens_earned || 0) + SHARE_BONUS;
+      await base44.entities.CheckIn.update(savedCheckIn.id, {
+        instagram_shared: true,
+        tokens_earned: newTokens,
+      });
+      setShared(true);
+      onSuccess?.({ ...savedCheckIn, instagram_shared: true, tokens_earned: newTokens });
     }
-    const text = encodeURIComponent(
+    const shareText = encodeURIComponent(
       `🗺️ Acabo de explorar ${poi.name} em Brasília!\n\n${poi.mission}\n\n+${poi.tokens} tokens BSB ganhos! 🏆\n\n#ExploraBSB #Brasília #${axis.name?.replace(/\s/g, '')}`
     );
-    window.open(`https://www.instagram.com/create/story?text=${text}`, '_blank');
+    window.open(`https://www.instagram.com/create/story?text=${shareText}`, '_blank');
   };
 
   if (success) {
