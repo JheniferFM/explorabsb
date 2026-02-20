@@ -46,7 +46,18 @@ function FitRouteBounds({ pois }) {
   return null;
 }
 
-export default function ActiveRouteMap({ route, visitedIds, currentPoiIdx, onPoiClick }) {
+function UserMarker({ pos }) {
+  const map = useMap();
+  const userIcon = L.divIcon({
+    className: '',
+    html: `<div style="width:16px;height:16px;background:#3B82F6;border:3px solid #fff;border-radius:50%;box-shadow:0 0 12px #3B82F680;"></div>`,
+    iconSize: [16, 16], iconAnchor: [8, 8],
+  });
+  if (!pos) return null;
+  return <Marker position={[pos.lat, pos.lng]} icon={userIcon} />;
+}
+
+export default function ActiveRouteMap({ route, visitedIds, currentPoiIdx, onPoiClick, userPos, travelMode }) {
   const color = '#F59E0B';
 
   return (
