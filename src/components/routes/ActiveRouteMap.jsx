@@ -83,6 +83,10 @@ export default function ActiveRouteMap({ route, visitedIds, currentPoiIdx, onPoi
         const isVisited = visitedIds.has(poi.id);
         const isCurrent = idx === currentPoiIdx;
         const axis = AXES[poi.axis] || {};
+        const eta = userPos ? calcETA(
+          Math.sqrt((poi.lat - userPos.lat) ** 2 + (poi.lng - userPos.lng) ** 2) * 111320,
+          travelMode || 'walking'
+        ) : null;
         return (
           <Marker
             key={poi.id}
@@ -91,10 +95,15 @@ export default function ActiveRouteMap({ route, visitedIds, currentPoiIdx, onPoi
             eventHandlers={{ click: () => onPoiClick(poi, idx) }}
           >
             <Popup>
-              <div style={{ background: '#111827', color: '#fff', borderRadius: 10, padding: '10px 14px', minWidth: 180 }}>
+              <div style={{ background: '#111827', color: '#fff', borderRadius: 10, padding: '10px 14px', minWidth: 190 }}>
                 <div style={{ fontSize: 16, marginBottom: 2 }}>{axis.icon || '📍'}</div>
                 <div style={{ fontWeight: 800, fontSize: 13, marginBottom: 2 }}>{poi.name}</div>
-                <div style={{ color: '#9CA3AF', fontSize: 11, marginBottom: 6 }}>{axis.name}</div>
+                <div style={{ color: '#9CA3AF', fontSize: 11, marginBottom: 4 }}>{axis.name}</div>
+                {eta && !isVisited && (
+                  <div style={{ fontSize: 11, color: '#60A5FA', fontWeight: 700, marginBottom: 4 }}>
+                    ⏱ {eta} de distância
+                  </div>
+                )}
                 {isCurrent && (
                   <div style={{ fontSize: 11, color: '#F59E0B', fontWeight: 700, marginBottom: 6 }}>
                     📍 Próximo destino
@@ -116,6 +125,8 @@ export default function ActiveRouteMap({ route, visitedIds, currentPoiIdx, onPoi
           </Marker>
         );
       })}
+
+      <UserMarker pos={userPos} />
     </MapContainer>
   );
 }
