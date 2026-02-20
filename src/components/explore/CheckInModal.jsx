@@ -99,7 +99,8 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
     setSavedCheckIn(checkIn);
     setLoading(false);
     setSuccess(true);
-    onSuccess?.(checkIn);
+    // notify parent to refresh check-ins count/tokens (without closing modal)
+    onSuccess?.({ silent: true });
   };
 
   const handleInstagram = async () => {
