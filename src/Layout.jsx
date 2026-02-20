@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Home, Map, Star, User, Compass, Zap, Gift } from 'lucide-react';
+import { Home, Map, Star, User, Compass, Zap, Gift, Handshake } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 const navItems = [
