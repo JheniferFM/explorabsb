@@ -45,7 +45,7 @@ export default function Layout({ children, currentPageName }) {
 
 
       <style>{`
-        * { box-sizing: border-box; cursor: none !important; }
+        * { box-sizing: border-box; }
         body { background: #030712; overflow-x: hidden; }
         .gradient-text {
           background: linear-gradient(135deg, #F59E0B, #7C3AED);
