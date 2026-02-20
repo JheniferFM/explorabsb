@@ -1,6 +1,7 @@
 import React from 'react';
-import { X, Zap, CheckCircle2, ChevronRight, Navigation, Route } from 'lucide-react';
+import { X, Zap, CheckCircle2, ChevronRight, Navigation, Route, Clock } from 'lucide-react';
 import { AXES } from '../shared/poisData';
+import { haversine, calcETA } from './useRouteGeo';
 
 export default function ActiveRoutePanel({ route, visitedIds, currentPoiIdx, onPoiClick, onExit }) {
   const totalTokens = route.pois.reduce((s, p) => s + (p.tokens || 0), 0);
