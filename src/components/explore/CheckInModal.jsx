@@ -1,7 +1,10 @@
 import React, { useState, useRef } from 'react';
-import { X, Camera, Video, Mic, FileText, Upload, Zap, Instagram, CheckCircle2, Loader2, Share2 } from 'lucide-react';
+import { X, Camera, Video, Mic, FileText, Zap, Instagram, CheckCircle2, Loader2, Scan } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { AXES, SDG_INFO } from '../shared/poisData';
+import { AR_ENABLED_POIS } from '../ar/arContent';
+import AROverlay from '../ar/AROverlay';
+import ARSuccessModal from '../ar/ARSuccessModal';
 
 const MEDIA_TABS = [
   { id: 'text', icon: FileText, label: 'Texto' },
