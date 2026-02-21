@@ -3,22 +3,23 @@ import { X, Zap, MapPin, Star, Heart, CheckCircle2, ExternalLink, Scan, StickyNo
 import { AXES, SDG_INFO } from '../shared/poisData';
 import { AR_ENABLED_POIS } from '../ar/arContent';
 import PoiNotes from './PoiNotes';
+import PoiQuiz from './PoiQuiz';
+import PoiAudioGuide from './PoiAudioGuide';
+import PoiTips from './PoiTips';
+import { POI_QUIZZES, POI_AUDIO_GUIDES } from './poiQuizData';
 
 const DIFFICULTY_LABEL = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' };
-const DIFFICULTY_COLOR = {
-  easy: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-  medium: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-  hard: 'text-red-400 bg-red-500/10 border-red-500/20',
-};
 
 const NOTES_KEY = 'bsb_poi_notes';
 function getNotes() { try { return JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'); } catch { return {}; } }
 
-export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, onCheckIn, onToggleWishlist, isFavorited, onToggleFavorite }) {
+export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, onCheckIn, onToggleWishlist, isFavorited, onToggleFavorite, currentUser }) {
   const axis = AXES[poi.axis] || {};
   const sdg = SDG_INFO[poi.sdg];
   const hasAR = AR_ENABLED_POIS.has(poi.id);
   const [notes, setNotes] = useState(getNotes);
+  const quizQuestions = POI_QUIZZES[poi.id] || null;
+  const audioGuide = POI_AUDIO_GUIDES[poi.id] || null;
 
   const saveNote = (text) => {
     setNotes(prev => {
