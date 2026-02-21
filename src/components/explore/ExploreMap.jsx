@@ -19,25 +19,25 @@ const AXIS_COLORS = {
   sustentavel: '#14B8A6',
 };
 
-function createPoiIcon(axis, isVisited) {
-  const color = AXIS_COLORS[axis] || '#9CA3AF';
+function createPoiIcon(poi, isVisited) {
+  const axis = AXES[poi.axis] || {};
+  const color = AXIS_COLORS[poi.axis] || '#9CA3AF';
   const bgColor = isVisited ? color : '#1F2937';
-  const border = isVisited ? '#fff' : color;
+  const border = color;
+  const icon = axis.icon || '📍';
   return L.divIcon({
     className: '',
     html: `<div style="
-      width:32px; height:32px; border-radius:50% 50% 50% 0;
-      transform: rotate(-45deg);
+      width:36px; height:36px; border-radius:50%;
       background:${bgColor};
       border:2.5px solid ${border};
-      box-shadow:0 2px 8px rgba(0,0,0,0.5);
+      box-shadow:0 2px 10px rgba(0,0,0,0.6);
       display:flex; align-items:center; justify-content:center;
-    ">
-      <div style="transform:rotate(45deg); font-size:12px; line-height:1;">${isVisited ? '✓' : ''}</div>
-    </div>`,
-    iconSize: [32, 32],
-    iconAnchor: [16, 32],
-    popupAnchor: [0, -34],
+      font-size:16px; line-height:1;
+    ">${isVisited ? '<span style="color:#fff;font-size:14px;font-weight:bold;">✓</span>' : icon}</div>`,
+    iconSize: [36, 36],
+    iconAnchor: [18, 18],
+    popupAnchor: [0, -22],
   });
 }
 
