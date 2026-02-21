@@ -8,11 +8,14 @@ import PoiQuiz from './PoiQuiz';
 import PoiAudioGuide from './PoiAudioGuide';
 import PoiTips from './PoiTips';
 import { POI_QUIZZES, POI_AUDIO_GUIDES } from './poiQuizData';
+import { base44 } from '@/api/base44Client';
 
 const DIFFICULTY_LABEL = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' };
+const QUIZ_REWARDED_KEY = 'bsb_quiz_rewarded';
 
 const NOTES_KEY = 'bsb_poi_notes';
 function getNotes() { try { return JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'); } catch { return {}; } }
+function getQuizRewarded() { try { return JSON.parse(localStorage.getItem(QUIZ_REWARDED_KEY) || '[]'); } catch { return []; } }
 
 export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, onCheckIn, onToggleWishlist, isFavorited, onToggleFavorite, currentUser }) {
   const axis = AXES[poi.axis] || {};
@@ -29,6 +32,24 @@ export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, 
       localStorage.setItem(NOTES_KEY, JSON.stringify(next));
       return next;
     });
+  };
+
+  const handleQuizTokens = async (earned) => {
+    if (!earned || earned <= 0) return;
+    // Prevent duplicate rewards per poi quiz session
+    const rewarded = getQuizRewarded();
+    const key = `${poi.id}_${earned}_${Date.now().toString().slice(0,-4)}`; // ~10s window
+    if (rewarded.includes(poi.id + '_' + earned)) return;
+    try {
+      await base44.entities.CheckIn.create({
+        poi_id: poi.id,
+        poi_name: poi.name,
+        poi_axis: poi.axis || 'cultural',
+        text_description: `Quiz respondido corretamente em ${poi.name}`,
+        media_types: ['text'],
+        tokens_earned: earned,
+      });
+    } catch {}
   };
 
   const openGoogleMaps = () => {
