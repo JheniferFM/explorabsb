@@ -205,7 +205,7 @@ export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, 
 
           {/* Quiz */}
           {quizQuestions && (
-            <PoiQuiz questions={quizQuestions} onTokensEarned={() => {}} />
+            <PoiQuiz questions={quizQuestions} onTokensEarned={handleQuizTokens} />
           )}
 
           {/* Audio Guide */}
