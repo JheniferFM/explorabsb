@@ -10,7 +10,10 @@ import StartRouteModal from '../components/routes/StartRouteModal';
 import PoiDetailSheet from '../components/explore/PoiDetailSheet';
 import CheckInModal from '../components/explore/CheckInModal';
 import { useRouteGeo } from '../components/routes/useRouteGeo';
-import { Map, List, Zap, Route } from 'lucide-react';
+import { Map, List, Zap, Route, Plus, Users, Share2 } from 'lucide-react';
+import CreateRouteModal from '../components/social/CreateRouteModal';
+import CommunityRouteCard from '../components/social/CommunityRouteCard';
+import ShareModal from '../components/social/ShareModal';
 
 export default function Routes() {
   const [checkIns, setCheckIns] = useState([]);
