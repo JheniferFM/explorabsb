@@ -7,6 +7,7 @@ import PoiNotes from './PoiNotes';
 import PoiQuiz from './PoiQuiz';
 import PoiAudioGuide from './PoiAudioGuide';
 import PoiTips from './PoiTips';
+import PoiSdgBlock from './PoiSdgBlock';
 import { POI_QUIZZES, POI_AUDIO_GUIDES } from './poiQuizData';
 import { base44 } from '@/api/base44Client';
 
