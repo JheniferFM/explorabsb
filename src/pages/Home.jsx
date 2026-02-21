@@ -1,20 +1,32 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Map, Star, Zap, TrendingUp, Trophy, ChevronRight, Flame, Swords } from 'lucide-react';
+import { Map, Star, Zap, TrendingUp, Trophy, ChevronRight, Flame, BookOpen } from 'lucide-react';
 import LevelBadge from '../components/gamification/LevelBadge';
 import { WEEKLY_CHALLENGES, getWeekEnd, formatTimeLeft } from '../components/gamification/challengesData';
 import { base44 } from '@/api/base44Client';
 import { POIS, AXES } from '../components/shared/poisData';
+import OnboardingTutorial from '../components/onboarding/OnboardingTutorial';
+
+const ONBOARDING_KEY = 'bsb_onboarding_done';
 
 export default function Home() {
   const [checkIns, setCheckIns] = useState([]);
   const [user, setUser] = useState(null);
+  const [showOnboarding, setShowOnboarding] = useState(false);
 
   useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});
     base44.entities.CheckIn.list('-created_date', 5).then(setCheckIns).catch(() => {});
+    // Show onboarding only once for new users
+    const done = localStorage.getItem(ONBOARDING_KEY);
+    if (!done) setShowOnboarding(true);
   }, []);
+
+  const dismissOnboarding = () => {
+    localStorage.setItem(ONBOARDING_KEY, '1');
+    setShowOnboarding(false);
+  };
 
   const totalTokens = checkIns.reduce((s, c) => s + (c.tokens_earned || 0), 0);
   const visitedIds = new Set(checkIns.map((c) => c.poi_id));
