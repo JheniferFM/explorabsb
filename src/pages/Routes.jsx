@@ -244,48 +244,132 @@ export default function Routes() {
   return (
     <div className="max-w-xl mx-auto px-4 py-5 space-y-5">
       {/* Header */}
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-violet-600 flex items-center justify-center">
-          <Route className="w-5 h-5 text-white" />
-        </div>
-        <div>
-          <h1 className="text-white font-black text-xl">Rotas Sugeridas</h1>
-          <p className="text-gray-500 text-xs">Roteiros curados para explorar Brasília</p>
-        </div>
-      </div>
-
-      {/* Stats */}
-      <div className="flex gap-3">
-        {[
-          { label: 'Rotas', value: ROUTES.length, color: 'text-amber-400' },
-          { label: 'POIs totais', value: ROUTES.reduce((s, r) => s + r.pois.length, 0), color: 'text-violet-400' },
-          { label: 'Tokens disp.', value: ROUTES.reduce((s, r) => s + r.pois.reduce((ss, p) => ss + p.tokens, 0), 0), color: 'text-emerald-400' },
-        ].map((s) => (
-          <div key={s.label} className="flex-1 card-glass rounded-2xl p-3 border border-white/5 text-center">
-            <p className={`font-black text-lg ${s.color}`}>{s.value}</p>
-            <p className="text-gray-500 text-xs">{s.label}</p>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-violet-600 flex items-center justify-center">
+            <Route className="w-5 h-5 text-white" />
           </div>
-        ))}
+          <div>
+            <h1 className="text-white font-black text-xl">Rotas</h1>
+            <p className="text-gray-500 text-xs">Explore Brasília com roteiros incríveis</p>
+          </div>
+        </div>
+        <button
+          onClick={() => setShowCreateRoute(true)}
+          className="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold px-3 py-2 rounded-xl hover:bg-amber-500/20 transition-all"
+        >
+          <Plus className="w-3.5 h-3.5" /> Criar rota
+        </button>
       </div>
 
-      {/* Route cards */}
-      <div className="space-y-4">
-        {ROUTES.map((route) => (
-          <RouteCard
-            key={route.id}
-            route={route}
-            completedCount={completedCount(route)}
-            onStart={handleStartRoute}
-          />
-        ))}
+      {/* Tabs */}
+      <div className="flex bg-gray-900 border border-white/5 rounded-xl overflow-hidden">
+        <button
+          onClick={() => setRouteTab('curated')}
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold transition-all ${routeTab === 'curated' ? 'bg-amber-500/20 text-amber-400' : 'text-gray-500 hover:text-white'}`}
+        >
+          <Route className="w-3.5 h-3.5" /> Curadas
+        </button>
+        <button
+          onClick={() => setRouteTab('community')}
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold transition-all ${routeTab === 'community' ? 'bg-violet-500/20 text-violet-400' : 'text-gray-500 hover:text-white'}`}
+        >
+          <Users className="w-3.5 h-3.5" /> Comunidade {communityRoutes.length > 0 && <span className="bg-violet-500/30 text-violet-300 text-xs px-1.5 rounded-full">{communityRoutes.length}</span>}
+        </button>
       </div>
 
-      {/* Start modal rendered over list */}
+      {routeTab === 'curated' && (
+        <>
+          {/* Stats */}
+          <div className="flex gap-3">
+            {[
+              { label: 'Rotas', value: ROUTES.length, color: 'text-amber-400' },
+              { label: 'POIs totais', value: ROUTES.reduce((s, r) => s + r.pois.length, 0), color: 'text-violet-400' },
+              { label: 'Tokens disp.', value: ROUTES.reduce((s, r) => s + r.pois.reduce((ss, p) => ss + p.tokens, 0), 0), color: 'text-emerald-400' },
+            ].map((s) => (
+              <div key={s.label} className="flex-1 card-glass rounded-2xl p-3 border border-white/5 text-center">
+                <p className={`font-black text-lg ${s.color}`}>{s.value}</p>
+                <p className="text-gray-500 text-xs">{s.label}</p>
+              </div>
+            ))}
+          </div>
+          <div className="space-y-4">
+            {ROUTES.map((route) => (
+              <div key={route.id} className="relative">
+                <RouteCard
+                  route={route}
+                  completedCount={completedCount(route)}
+                  onStart={handleStartRoute}
+                />
+                <button
+                  onClick={() => setShareData({ type: 'route', data: route })}
+                  className="absolute top-4 right-4 p-1.5 rounded-lg bg-black/30 hover:bg-black/50 text-gray-400 hover:text-white transition-all"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {routeTab === 'community' && (
+        <div className="space-y-4">
+          {communityRoutes.length === 0 ? (
+            <div className="card-glass rounded-3xl p-8 border border-white/5 text-center">
+              <div className="text-4xl mb-3">🗺️</div>
+              <h3 className="text-white font-black text-lg mb-1">Nenhuma rota ainda</h3>
+              <p className="text-gray-500 text-sm mb-4">Seja o primeiro a criar uma rota personalizada para a comunidade!</p>
+              <button
+                onClick={() => setShowCreateRoute(true)}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold text-sm px-5 py-2.5 rounded-xl hover:brightness-110 transition-all"
+              >
+                <Plus className="w-4 h-4" /> Criar primeira rota
+              </button>
+            </div>
+          ) : (
+            communityRoutes.map((route) => (
+              <CommunityRouteCard
+                key={route.id}
+                route={route}
+                currentUser={user}
+                completedCount={(route.poi_ids || []).filter((id) => visitedIds.has(id)).length}
+                onStart={handleStartRoute}
+                onShare={(r) => setShareData({ type: 'route', data: r })}
+              />
+            ))
+          )}
+        </div>
+      )}
+
+      {/* Start modal */}
       {pendingRoute && (
         <StartRouteModal
           route={pendingRoute}
           onClose={() => setPendingRoute(null)}
           onStart={handleConfirmStart}
+        />
+      )}
+
+      {/* Create route modal */}
+      {showCreateRoute && (
+        <CreateRouteModal
+          currentUser={user}
+          onClose={() => setShowCreateRoute(false)}
+          onCreated={() => {
+            setShowCreateRoute(false);
+            setRefreshKey((k) => k + 1);
+            setRouteTab('community');
+          }}
+        />
+      )}
+
+      {/* Share modal */}
+      {shareData && (
+        <ShareModal
+          type={shareData.type}
+          data={shareData.data}
+          onClose={() => setShareData(null)}
         />
       )}
     </div>
