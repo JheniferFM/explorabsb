@@ -54,58 +54,54 @@ function FitBounds({ pois }) {
 export default function ExploreMap({ pois, visitedIds, onPoiClick, suggestedRoute }) {
   return (
     <div style={{ height: '100%', width: '100%', borderRadius: '16px', overflow: 'hidden' }}>
-    <MapContainer
-      center={[-15.7998, -47.8646]}
-      zoom={13}
-      style={{ height: '100%', width: '100%' }}
-      className="z-0"
-    >
-      <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        attribution='&copy; <a href="https://carto.com/">CARTO</a>'
-      />
-
-      <FitBounds pois={pois} />
-
-      {/* Suggested Route Polyline */}
-      {suggestedRoute && suggestedRoute.length >= 2 && (
-        <Polyline
-          positions={suggestedRoute.map((p) => [p.lat, p.lng])}
-          pathOptions={{ color: '#F59E0B', weight: 3, dashArray: '8 6', opacity: 0.8 }}
+      <MapContainer
+        center={[-15.7998, -47.8646]}
+        zoom={13}
+        style={{ height: '100%', width: '100%' }}
+        className="z-0"
+      >
+        <TileLayer
+          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://carto.com/">CARTO</a>'
         />
-      )}
-
-      {pois.map((poi) => {
-        const isVisited = visitedIds.has(poi.id);
-        const axis = AXES[poi.axis] || {};
-        return (
-          <Marker
-            key={poi.id}
-            position={[poi.lat, poi.lng]}
-            icon={createPoiIcon(poi, isVisited)}
-            eventHandlers={{ click: () => onPoiClick(poi) }}
-          >
-            <Popup className="dark-popup">
-              <div style={{ background: '#111827', color: '#fff', borderRadius: 10, padding: '10px 14px', minWidth: 180 }}>
-                <div style={{ fontSize: 18, marginBottom: 2 }}>{axis.icon || '📍'}</div>
-                <div style={{ fontWeight: 800, fontSize: 13, marginBottom: 2 }}>{poi.name}</div>
-                <div style={{ color: '#9CA3AF', fontSize: 11, marginBottom: 6 }}>{axis.name}</div>
-                <button
-                  onClick={() => onPoiClick(poi)}
-                  style={{
-                    background: isVisited ? '#065F46' : '#D97706',
-                    color: '#fff', border: 'none', borderRadius: 8,
-                    padding: '5px 12px', fontSize: 11, fontWeight: 700, cursor: 'pointer', width: '100%'
-                  }}
-                >
-                  {isVisited ? '✓ Visitado' : '📍 Ver detalhes'}
-                </button>
-              </div>
-            </Popup>
-          </Marker>
-        );
-      })}
-    </MapContainer>
+        <FitBounds pois={pois} />
+        {suggestedRoute && suggestedRoute.length >= 2 && (
+          <Polyline
+            positions={suggestedRoute.map((p) => [p.lat, p.lng])}
+            pathOptions={{ color: '#F59E0B', weight: 3, dashArray: '8 6', opacity: 0.8 }}
+          />
+        )}
+        {pois.map((poi) => {
+          const isVisited = visitedIds.has(poi.id);
+          const axis = AXES[poi.axis] || {};
+          return (
+            <Marker
+              key={poi.id}
+              position={[poi.lat, poi.lng]}
+              icon={createPoiIcon(poi, isVisited)}
+              eventHandlers={{ click: () => onPoiClick(poi) }}
+            >
+              <Popup className="dark-popup">
+                <div style={{ background: '#111827', color: '#fff', borderRadius: 10, padding: '10px 14px', minWidth: 180 }}>
+                  <div style={{ fontSize: 18, marginBottom: 2 }}>{axis.icon || '📍'}</div>
+                  <div style={{ fontWeight: 800, fontSize: 13, marginBottom: 2 }}>{poi.name}</div>
+                  <div style={{ color: '#9CA3AF', fontSize: 11, marginBottom: 6 }}>{axis.name}</div>
+                  <button
+                    onClick={() => onPoiClick(poi)}
+                    style={{
+                      background: isVisited ? '#065F46' : '#D97706',
+                      color: '#fff', border: 'none', borderRadius: 8,
+                      padding: '5px 12px', fontSize: 11, fontWeight: 700, cursor: 'pointer', width: '100%',
+                    }}
+                  >
+                    {isVisited ? '✓ Visitado' : '📍 Ver detalhes'}
+                  </button>
+                </div>
+              </Popup>
+            </Marker>
+          );
+        })}
+      </MapContainer>
     </div>
   );
 }
