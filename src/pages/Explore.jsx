@@ -15,6 +15,7 @@ const VIEW_TABS = [
 
 export default function Explore() {
   const [view, setView] = useState('map');
+  const [user, setUser] = useState(null);
   const [checkIns, setCheckIns] = useState([]);
   const [wishlist, setWishlist] = useState(() => {
     try { return JSON.parse(localStorage.getItem('bsb_wishlist') || '[]'); } catch { return []; }
