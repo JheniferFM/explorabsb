@@ -87,6 +87,13 @@ export default function Home() {
             >
               <Star className="w-4 h-4" /> Missões
             </Link>
+            <button
+              onClick={() => setShowOnboarding(true)}
+              className="flex items-center justify-center gap-1.5 bg-white/5 border border-white/10 text-gray-400 font-bold text-sm px-3 py-3 rounded-xl hover:bg-white/10 transition-all"
+              title="Ver tutorial"
+            >
+              <BookOpen className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>
