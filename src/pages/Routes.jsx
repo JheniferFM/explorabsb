@@ -18,7 +18,7 @@ import ShareModal from '../components/social/ShareModal';
 export default function Routes() {
   const [checkIns, setCheckIns] = useState([]);
   const [activeRoute, setActiveRoute] = useState(null);
-  const [activePois, setActivePois] = useState([]); // possibly reordered
+  const [activePois, setActivePois] = useState([]);
   const [travelMode, setTravelMode] = useState('walking');
   const [view, setView] = useState('map');
   const [selectedPoi, setSelectedPoi] = useState(null);
@@ -27,8 +27,13 @@ export default function Routes() {
   const [showCheckIn, setShowCheckIn] = useState(false);
   const [notification, setNotification] = useState(false);
   const [proximityAlert, setProximityAlert] = useState(null);
-  const [pendingRoute, setPendingRoute] = useState(null); // route waiting for start modal
+  const [pendingRoute, setPendingRoute] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [user, setUser] = useState(null);
+  const [routeTab, setRouteTab] = useState('curated'); // 'curated' | 'community'
+  const [communityRoutes, setCommunityRoutes] = useState([]);
+  const [showCreateRoute, setShowCreateRoute] = useState(false);
+  const [shareData, setShareData] = useState(null); // { type, data }
 
   useEffect(() => {
     base44.entities.CheckIn.list().then(setCheckIns).catch(() => {});
