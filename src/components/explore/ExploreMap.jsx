@@ -81,7 +81,7 @@ export default function ExploreMap({ pois, visitedIds, onPoiClick, suggestedRout
           <Marker
             key={poi.id}
             position={[poi.lat, poi.lng]}
-            icon={createPoiIcon(poi.axis, isVisited)}
+            icon={createPoiIcon(poi, isVisited)}
             eventHandlers={{ click: () => onPoiClick(poi) }}
           >
             <Popup className="dark-popup">
