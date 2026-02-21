@@ -7,6 +7,7 @@ import { base44 } from '@/api/base44Client';
 import ARProximityBanner from './components/ar/ARProximityBanner';
 import AROverlay from './components/ar/AROverlay.jsx';
 
+
 const navItems = [
   { name: 'Home', label: 'Início', icon: Home, page: 'Home' },
   { name: 'Explore', label: 'Explorar', icon: Map, page: 'Explore' },
