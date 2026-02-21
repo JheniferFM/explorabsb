@@ -34,6 +34,7 @@ export default function Routes() {
   const [routeTab, setRouteTab] = useState('curated'); // 'curated' | 'community'
   const [communityRoutes, setCommunityRoutes] = useState([]);
   const [showCreateRoute, setShowCreateRoute] = useState(false);
+  const [showNearbyRoute, setShowNearbyRoute] = useState(false);
   const [shareData, setShareData] = useState(null); // { type, data }
 
   useEffect(() => {
