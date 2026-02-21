@@ -29,7 +29,7 @@ export function usePoiNotes() {
   return { notes, saveNote };
 }
 
-export default function PoiNotes({ poiId, initialNote, onSave }) {
+export default function PoiNotes({ poiId, poiName, poiAxis, initialNote, onSave }) {
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(initialNote || '');
   const [tokenAwarded, setTokenAwarded] = useState(false);
