@@ -110,7 +110,8 @@ export default function Explore() {
           {[
             { label: 'Visitados', value: `${stats.visited}/${stats.total}`, color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
             { label: 'Wishlist', value: stats.wishlist, color: 'text-pink-400', bg: 'bg-pink-500/10 border-pink-500/20' },
-            { label: 'Tokens BSB', value: stats.tokens, color: 'text-amber-400', bg: 'bg-amber-500/10 border-amber-500/20' },
+            { label: 'Favoritos', value: favorites.length, color: 'text-amber-400', bg: 'bg-amber-500/10 border-amber-500/20' },
+        { label: 'Tokens BSB', value: stats.tokens, color: 'text-yellow-400', bg: 'bg-yellow-500/10 border-yellow-500/20' },
           ].map((s) => (
             <div key={s.label} className={`flex-shrink-0 flex items-center gap-1.5 border rounded-full px-3 py-1 ${s.bg}`}>
               <span className={`font-black text-xs ${s.color}`}>{s.value}</span>
