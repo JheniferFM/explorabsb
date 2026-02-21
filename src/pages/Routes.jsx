@@ -374,6 +374,17 @@ export default function Routes() {
         />
       )}
 
+      {/* Nearby route modal */}
+      {showNearbyRoute && (
+        <NearbyRouteModal
+          onClose={() => setShowNearbyRoute(false)}
+          onStart={(syntheticRoute) => {
+            setShowNearbyRoute(false);
+            handleStartRoute(syntheticRoute);
+          }}
+        />
+      )}
+
       {/* Share modal */}
       {shareData && (
         <ShareModal
