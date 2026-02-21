@@ -19,6 +19,7 @@ const navItems = [
 
 export default function Layout({ children, currentPageName }) {
   const [tokens, setTokens] = useState(0);
+  const [arPoi, setArPoi] = useState(null); // POI currently open in AR
 
   useEffect(() => {
     base44.entities.CheckIn.list().then((checkIns) => {
