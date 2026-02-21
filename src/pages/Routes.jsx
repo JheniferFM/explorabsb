@@ -256,12 +256,20 @@ export default function Routes() {
             <p className="text-gray-500 text-xs">Explore Brasília com roteiros incríveis</p>
           </div>
         </div>
-        <button
-          onClick={() => setShowCreateRoute(true)}
-          className="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold px-3 py-2 rounded-xl hover:bg-amber-500/20 transition-all"
-        >
-          <Plus className="w-3.5 h-3.5" /> Criar rota
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowNearbyRoute(true)}
+            className="flex items-center gap-1.5 bg-violet-500/10 border border-violet-500/30 text-violet-400 text-xs font-bold px-3 py-2 rounded-xl hover:bg-violet-500/20 transition-all"
+          >
+            <Navigation className="w-3.5 h-3.5" /> Próximos
+          </button>
+          <button
+            onClick={() => setShowCreateRoute(true)}
+            className="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold px-3 py-2 rounded-xl hover:bg-amber-500/20 transition-all"
+          >
+            <Plus className="w-3.5 h-3.5" /> Criar
+          </button>
+        </div>
       </div>
 
       {/* Tabs */}
