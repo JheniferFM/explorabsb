@@ -69,6 +69,7 @@ export default function Explore() {
     if (filterVisited === 'visited' && !visitedIds.has(poi.id)) return false;
     if (filterVisited === 'unvisited' && visitedIds.has(poi.id)) return false;
     if (filterVisited === 'wishlist' && !wishlistSet.has(poi.id)) return false;
+    if (filterVisited === 'favorites' && !favoritesSet.has(poi.id)) return false;
     return true;
   });
 
