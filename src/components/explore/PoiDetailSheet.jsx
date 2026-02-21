@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, Zap, MapPin, Star, Heart, CheckCircle2, ExternalLink, Scan, StickyNote, Navigation } from 'lucide-react';
+import { X, Zap, MapPin, Star, Heart, CheckCircle2, ExternalLink, Scan, StickyNote, Navigation, Share2 } from 'lucide-react';
+import ShareModal from '../social/ShareModal';
 import { AXES, SDG_INFO } from '../shared/poisData';
 import { AR_ENABLED_POIS } from '../ar/arContent';
 import PoiNotes from './PoiNotes';
