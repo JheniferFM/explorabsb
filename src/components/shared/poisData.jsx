@@ -412,7 +412,45 @@ export const POIS = [
     difficulty: 'easy',
   },
 
+  // EIXO INOVAÇÃO (extras)
+  {
+    id: 'enap',
+    name: 'ENAP – Escola Nacional de Adm. Pública',
+    axis: 'inovacao',
+    category: 'Educação & Governança',
+    description: 'Escola Nacional de Administração Pública, referência em capacitação de servidores e inovação em gestão pública no Brasil.',
+    lat: -15.8303, lng: -47.9306,
+    tokens: 45,
+    sdg: 8,
+    mission: 'Conheça um projeto de inovação pública e registre como ele impacta a sociedade.',
+    difficulty: 'medium',
+  },
+
   // EIXO SUSTENTÁVEL
+  {
+    id: 'rodoviaria-interestadual',
+    name: 'Rodoviária Interestadual',
+    axis: 'sustentavel',
+    category: 'Mobilidade Sustentável',
+    description: 'Principal terminal de ônibus interestaduais do DF, conectando Brasília a todo o Brasil com mobilidade acessível e popular.',
+    lat: -15.8304, lng: -47.9496,
+    tokens: 30,
+    sdg: 8,
+    mission: 'Observe a diversidade de destinos e registre o papel da mobilidade acessível na vida das pessoas.',
+    difficulty: 'easy',
+  },
+  {
+    id: 'lake-deck-bar',
+    name: 'Lake Deck Bar',
+    axis: 'sustentavel',
+    category: 'Gastronomia Sustentável',
+    description: 'Bar à beira do Lago Paranoá com foco em experiências sustentáveis, vista para o lago e ambiente de convivência.',
+    lat: -15.7859, lng: -47.8473,
+    tokens: 35,
+    sdg: 12,
+    mission: 'Conheça as práticas sustentáveis do espaço e compartilhe com a comunidade.',
+    difficulty: 'easy',
+  },
   {
     id: 'feira-organica',
     name: 'Feira Orgânica da 706 Sul',
