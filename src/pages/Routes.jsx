@@ -37,6 +37,11 @@ export default function Routes() {
 
   useEffect(() => {
     base44.entities.CheckIn.list().then(setCheckIns).catch(() => {});
+    base44.auth.me().then(setUser).catch(() => {});
+  }, [refreshKey]);
+
+  useEffect(() => {
+    base44.entities.CommunityRoute.list('-created_date', 50).then(setCommunityRoutes).catch(() => {});
   }, [refreshKey]);
 
   const visitedIds = new Set(checkIns.map((c) => c.poi_id));
