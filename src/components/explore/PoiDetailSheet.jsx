@@ -11,13 +11,28 @@ const DIFFICULTY_COLOR = {
   hard: 'text-red-400 bg-red-500/10 border-red-500/20',
 };
 
-export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, onCheckIn, onToggleWishlist }) {
+const NOTES_KEY = 'bsb_poi_notes';
+function getNotes() { try { return JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'); } catch { return {}; } }
+
+export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, onCheckIn, onToggleWishlist, isFavorited, onToggleFavorite }) {
   const axis = AXES[poi.axis] || {};
   const sdg = SDG_INFO[poi.sdg];
   const hasAR = AR_ENABLED_POIS.has(poi.id);
+  const [notes, setNotes] = useState(getNotes);
 
-  const openMaps = () => {
+  const saveNote = (text) => {
+    setNotes(prev => {
+      const next = text.trim() ? { ...prev, [poi.id]: text } : (({ [poi.id]: _, ...rest }) => rest)(prev);
+      localStorage.setItem(NOTES_KEY, JSON.stringify(next));
+      return next;
+    });
+  };
+
+  const openGoogleMaps = () => {
     window.open(`https://www.google.com/maps/search/?api=1&query=${poi.lat},${poi.lng}`, '_blank');
+  };
+  const openWaze = () => {
+    window.open(`https://waze.com/ul?ll=${poi.lat},${poi.lng}&navigate=yes`, '_blank');
   };
 
   return (
