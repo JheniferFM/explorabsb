@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import 'leaflet/dist/leaflet.css';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Home, Map, User, Compass, Zap, Gift, Trophy, Swords, Route } from 'lucide-react';
