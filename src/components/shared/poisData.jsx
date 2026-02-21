@@ -148,6 +148,32 @@ export const POIS = [
     difficulty: 'easy',
   },
 
+  // EIXO MONUMENTAL (extras)
+  {
+    id: 'rodoviaria-plano-piloto',
+    name: 'Rodoviária do Plano Piloto',
+    axis: 'monumental',
+    category: 'Mobilidade Urbana',
+    description: 'Principal terminal de ônibus do centro de Brasília e ponto de encontro histórico da cidade. Marco da vida urbana candanga.',
+    lat: -15.7938, lng: -47.8826,
+    tokens: 35,
+    sdg: 12,
+    mission: 'Realize um descarte sustentável no local e registre essa ação no Instagram com #ExploraBSB.',
+    difficulty: 'easy',
+  },
+  {
+    id: 'sesi-lab',
+    name: 'SESI Lab',
+    axis: 'monumental',
+    category: 'Arte & Tecnologia',
+    description: 'Espaço de arte, ciência e tecnologia do SESI, com exposições interativas que unem criatividade e inovação no coração de Brasília.',
+    lat: -15.7963, lng: -47.8825,
+    tokens: 45,
+    sdg: 8,
+    mission: 'Explore uma exposição interativa e registre o que mais te surpreendeu.',
+    difficulty: 'easy',
+  },
+
   // EIXO CULTURAL
   {
     id: 'museu-nacional',
