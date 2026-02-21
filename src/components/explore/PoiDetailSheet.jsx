@@ -46,12 +46,20 @@ export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, 
       >
         {/* Header with gradient */}
         <div className={`relative p-5 bg-gradient-to-r ${axis.gradient || 'from-gray-800 to-gray-700'}`}>
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-black/30 hover:bg-black/50 transition-colors"
-          >
-            <X className="w-4 h-4 text-white" />
-          </button>
+          <div className="absolute top-4 right-4 flex items-center gap-1.5">
+            <button
+              onClick={() => setShowShare(true)}
+              className="w-8 h-8 flex items-center justify-center rounded-full bg-black/30 hover:bg-black/50 transition-colors"
+            >
+              <Share2 className="w-4 h-4 text-white" />
+            </button>
+            <button
+              onClick={onClose}
+              className="w-8 h-8 flex items-center justify-center rounded-full bg-black/30 hover:bg-black/50 transition-colors"
+            >
+              <X className="w-4 h-4 text-white" />
+            </button>
+          </div>
 
           <div className="flex items-start gap-3 pr-10">
             <div className="text-3xl">{axis.icon || '📍'}</div>
