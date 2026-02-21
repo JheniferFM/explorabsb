@@ -1,7 +1,8 @@
-import React from 'react';
-import { X, Zap, MapPin, Star, Heart, CheckCircle2, ChevronRight, ExternalLink, Scan } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Zap, MapPin, Star, Heart, CheckCircle2, ExternalLink, Scan, StickyNote, Navigation } from 'lucide-react';
 import { AXES, SDG_INFO } from '../shared/poisData';
 import { AR_ENABLED_POIS } from '../ar/arContent';
+import PoiNotes from './PoiNotes';
 
 const DIFFICULTY_LABEL = { easy: 'Fácil', medium: 'Médio', hard: 'Difícil' };
 const DIFFICULTY_COLOR = {
