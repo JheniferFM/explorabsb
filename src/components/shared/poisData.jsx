@@ -360,6 +360,20 @@ export const POIS = [
     difficulty: 'easy',
   },
 
+  // EIXO NATURAL (extras)
+  {
+    id: 'park-deck-norte',
+    name: 'Park Deck Norte',
+    axis: 'natural',
+    category: 'Parque Urbano',
+    description: 'Parque urbano no norte de Brasília com área verde, lazer ao ar livre e vista privilegiada do cerrado. Espaço de convivência e contato com a natureza.',
+    lat: -15.7331, lng: -47.8863,
+    tokens: 40,
+    sdg: 12,
+    mission: 'Tire uma foto em contato com a natureza do parque e poste no Instagram com #ExploraBSB.',
+    difficulty: 'easy',
+  },
+
   // EIXO INOVAÇÃO
   {
     id: 'biotic',
