@@ -172,6 +172,19 @@ export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, 
             </button>
           </div>
 
+          {/* Quiz */}
+          {quizQuestions && (
+            <PoiQuiz questions={quizQuestions} onTokensEarned={() => {}} />
+          )}
+
+          {/* Audio Guide */}
+          {audioGuide && (
+            <PoiAudioGuide guide={audioGuide} />
+          )}
+
+          {/* Community Tips */}
+          <PoiTips poi={poi} currentUser={currentUser} />
+
           {/* Personal note */}
           <PoiNotes
             poiId={poi.id}
