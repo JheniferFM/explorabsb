@@ -214,7 +214,7 @@ export default function Explore() {
 
       {/* Map View */}
       {view === 'map' && (
-        <div className="flex-1 px-4 pb-2 overflow-hidden">
+        <div className="flex-1 px-4 pb-2 min-h-0">
           <div className="h-full rounded-2xl overflow-hidden border border-white/5">
             <ExploreMap
               pois={filteredPois}
