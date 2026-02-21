@@ -265,6 +265,7 @@ export default function Explore() {
           isVisited={visitedIds.has(selectedPoi.id)}
           isWishlisted={wishlistSet.has(selectedPoi.id)}
           isFavorited={favoritesSet.has(selectedPoi.id)}
+          currentUser={user}
           onClose={() => setShowDetail(false)}
           onCheckIn={() => handleCheckInOpen(selectedPoi)}
           onToggleWishlist={() => toggleWishlist(selectedPoi.id)}
