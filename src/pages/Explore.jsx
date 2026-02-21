@@ -187,6 +187,7 @@ export default function Explore() {
                 { id: 'unvisited', label: '🗺️ Não visitados' },
                 { id: 'visited', label: '✅ Visitados' },
                 { id: 'wishlist', label: '❤️ Wishlist' },
+                { id: 'favorites', label: '⭐ Favoritos' },
               ].map((f) => (
                 <button
                   key={f.id}
