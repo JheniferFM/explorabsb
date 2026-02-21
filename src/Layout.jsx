@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Home, Map, User, Compass, Zap, Gift, Trophy, Swords, Route } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import ARProximityBanner from './components/ar/ARProximityBanner';
+import AROverlay from './components/ar/AROverlay';
 
 const navItems = [
   { name: 'Home', label: 'Início', icon: Home, page: 'Home' },
