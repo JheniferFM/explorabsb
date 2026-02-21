@@ -5,6 +5,7 @@ import { Map, Star, Zap, TrendingUp, Trophy, ChevronRight, Flame, BookOpen } fro
 import LevelBadge from '../components/gamification/LevelBadge';
 import { WEEKLY_CHALLENGES, getWeekEnd, formatTimeLeft } from '../components/gamification/challengesData';
 import { base44 } from '@/api/base44Client';
+import { getLocalCheckIns, getDeviceProfile } from '@/lib/localProfile';
 import { POIS, AXES } from '../components/shared/poisData';
 import OnboardingTutorial from '../components/onboarding/OnboardingTutorial';
 
@@ -16,8 +17,13 @@ export default function Home() {
   const [showOnboarding, setShowOnboarding] = useState(false);
 
   useEffect(() => {
-    base44.auth.me().then(setUser).catch(() => {});
-    base44.entities.CheckIn.list('-created_date', 5).then(setCheckIns).catch(() => {});
+    base44.auth.me().then(setUser).catch(() => {
+      const localProfile = getDeviceProfile();
+      setUser({ full_name: localProfile.name, id: localProfile.id, is_guest: true });
+    });
+    base44.entities.CheckIn.list('-created_date', 5).then(setCheckIns).catch(() => {
+      setCheckIns(getLocalCheckIns().slice(0, 5));
+    });
     // Show onboarding only once for new users
     const done = localStorage.getItem(ONBOARDING_KEY);
     if (!done) setShowOnboarding(true);

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Zap, Gift, Star, Trophy, QrCode } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { getLocalCheckIns } from '@/lib/localProfile';
 import { REWARDS_CATALOG } from '../components/rewards/rewardsData';
 import RewardCard from '../components/rewards/RewardCard';
 import RedeemModal from '../components/rewards/RedeemModal';
@@ -28,7 +29,10 @@ export default function Rewards() {
     ]).then(([ci, cr]) => {
       setCheckIns(ci);
       setClaimedRewards(cr);
-    }).catch(() => {});
+    }).catch(() => {
+      setCheckIns(getLocalCheckIns());
+      setClaimedRewards([]);
+    });
   }, [refreshCount]);
 
   const totalTokens = checkIns.reduce((s, c) => s + (c.tokens_earned || 0), 0);

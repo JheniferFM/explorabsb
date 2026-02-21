@@ -247,6 +247,18 @@ export const POIS = [
     mission: 'Registre a fachada e os reflexos noturnos do Palácio no lago.',
     difficulty: 'medium',
   },
+  {
+    id: 'estadio-augustinho-lima',
+    name: 'Estádio Augustinho Lima',
+    axis: 'cultural',
+    category: 'Esporte e Comunidade',
+    description: 'Estádio Municipal de Sobradinho, referência esportiva da região e espaço de encontros comunitários.',
+    lat: -15.6530723, lng: -47.7849743,
+    tokens: 70,
+    sdg: 8,
+    mission: 'Poste uma foto no Instagram marcando @arena_tech2026 para liberar os +70 BSB desta missão.',
+    difficulty: 'easy',
+  },
 
   // EIXO CULTURAL (extras)
   {

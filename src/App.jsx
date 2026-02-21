@@ -32,6 +32,21 @@ const AuthenticatedApp = () => {
   if (authError) {
     if (authError.type === 'user_not_registered') {
       return <UserNotRegisteredError />;
+    } else if (authError.type === 'app_not_found') {
+      return (
+        <div className="fixed inset-0 bg-gray-950 text-white flex items-center justify-center p-6">
+          <div className="max-w-md w-full card-glass rounded-3xl border border-red-500/30 p-6 text-center">
+            <p className="text-red-400 font-black text-sm uppercase tracking-wider mb-2">Erro de configuração</p>
+            <h2 className="text-white font-black text-2xl mb-2">App Base44 não encontrado</h2>
+            <p className="text-gray-400 text-sm leading-relaxed mb-4">
+              Atualize o arquivo <span className="font-bold">.env.local</span> com o <span className="font-bold">VITE_BASE44_APP_ID</span> e o <span className="font-bold">VITE_BASE44_APP_BASE_URL</span> corretos do seu projeto no Base44.
+            </p>
+            <p className="text-gray-500 text-xs">
+              Depois disso, reinicie o app com <span className="font-semibold">npm run dev</span>.
+            </p>
+          </div>
+        </div>
+      );
     } else if (authError.type === 'auth_required') {
       // Redirect to login automatically
       navigateToLogin();

@@ -1,6 +1,9 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { X, Camera, Video, Mic, FileText, Zap, Instagram, CheckCircle2, Loader2, Scan } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { appParams } from '@/lib/app-params';
+import { getDeviceProfile, getLocalCheckIns, saveLocalCheckIns } from '@/lib/localProfile';
+import { CHECKIN_MAX_DISTANCE_METERS, validateCheckInProximity } from '@/lib/checkInDistance';
 import { AXES, SDG_INFO } from '../shared/poisData';
 import { AR_ENABLED_POIS } from '../ar/arContent';
 import AROverlay from '../ar/AROverlay';
@@ -13,6 +16,14 @@ const MEDIA_TABS = [
   { id: 'audio', icon: Mic, label: 'Áudio' },
 ];
 
+const IG_ONLY_MISSIONS = {
+  'estadio-augustinho-lima': {
+    profile: '@arena_tech2026',
+    profileUrl: 'https://www.instagram.com/arena_tech2026/',
+    reward: 70,
+  },
+};
+
 export default function CheckInModal({ poi, onClose, onSuccess }) {
   const [activeTab, setActiveTab] = useState('text');
   const [text, setText] = useState('');
@@ -23,16 +34,44 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
   const [mediaRecorder, setMediaRecorder] = useState(null);
   const [audioChunks, setAudioChunks] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [warning, setWarning] = useState('');
+  const [showIgMissionNotice, setShowIgMissionNotice] = useState(false);
   const [success, setSuccess] = useState(false);
   const [savedCheckIn, setSavedCheckIn] = useState(null);
   const [showAR, setShowAR] = useState(false);
   const [arSuccess, setArSuccess] = useState(false);
   const [shared, setShared] = useState(false);
+  const [distanceMeters, setDistanceMeters] = useState(null);
+  const [geoError, setGeoError] = useState('');
+  const [checkingDistance, setCheckingDistance] = useState(true);
   const SHARE_BONUS = 15;
-  const photoRef = useRef();
-  const videoRef = useRef();
+  const photoRef = useRef(null);
+  const videoRef = useRef(null);
   const axis = AXES[poi.axis] || {};
   const hasAR = AR_ENABLED_POIS.has(poi.id);
+  const igOnlyMission = IG_ONLY_MISSIONS[poi.id] || null;
+  const baseTokens = igOnlyMission ? 0 : poi.tokens;
+  const hasAnyContent = Boolean(text || photoFile || videoFile || audioFile);
+  const canSubmit = igOnlyMission ? true : hasAnyContent;
+  const [igWarningAcknowledged, setIgWarningAcknowledged] = useState(false);
+
+  const validateDistance = async () => {
+    setCheckingDistance(true);
+    setGeoError('');
+
+    const result = await validateCheckInProximity(poi, CHECKIN_MAX_DISTANCE_METERS);
+    setDistanceMeters(result.distanceMeters);
+    setGeoError(result.error || '');
+    setCheckingDistance(false);
+  };
+
+  useEffect(() => {
+    validateDistance();
+  }, [poi?.id]);
+
+  const isWithinAllowedDistance = distanceMeters !== null && distanceMeters <= CHECKIN_MAX_DISTANCE_METERS;
+  const isDistanceBlocked = checkingDistance || !isWithinAllowedDistance;
 
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
@@ -73,48 +112,129 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
   };
 
   const handleSubmit = async () => {
-    if (!text && !photoFile && !videoFile && !audioFile) return;
+    if (checkingDistance) {
+      setError('Validando sua localização. Tente novamente em instantes.');
+      return;
+    }
+
+    if (!isWithinAllowedDistance) {
+      setError(
+        distanceMeters === null
+          ? 'Não foi possível confirmar sua localização. Ative o GPS para continuar.'
+          : `Você está a ${distanceMeters}m. O check-in só é permitido em até ${CHECKIN_MAX_DISTANCE_METERS}m.`
+      );
+      return;
+    }
+
+    if (igOnlyMission && !igWarningAcknowledged) {
+      setWarning(`Antes de concluir: para ganhar os +${igOnlyMission.reward} BSB, você precisa postar a foto no Instagram marcando ${igOnlyMission.profile}.`);
+      setShowIgMissionNotice(true);
+      return;
+    }
+    if (igOnlyMission && !photoFile) {
+      setError('Para esta missão, adicione uma foto antes de continuar.');
+      return;
+    }
+    if (!igOnlyMission && !hasAnyContent) return;
+    if (!appParams?.appId || !appParams?.appBaseUrl) {
+      setError('Configuração ausente: defina VITE_BASE44_APP_ID e VITE_BASE44_APP_BASE_URL no .env.local.');
+      return;
+    }
+
     setLoading(true);
-    const mediaTypes = [];
-    let photo_url, video_url, audio_url;
+    setError('');
+    setWarning('');
 
-    if (text) mediaTypes.push('text');
-    if (photoFile) { mediaTypes.push('photo'); photo_url = await uploadFile(photoFile); }
-    if (videoFile) { mediaTypes.push('video'); video_url = await uploadFile(videoFile); }
-    if (audioFile) { mediaTypes.push('audio'); audio_url = await uploadFile(audioFile); }
+    try {
+      const mediaTypes = [];
+      let photo_url, video_url, audio_url;
 
-    const checkIn = await base44.entities.CheckIn.create({
-      poi_id: poi.id,
-      poi_name: poi.name,
-      poi_axis: poi.axis,
-      text_description: text,
-      photo_url,
-      video_url,
-      audio_url,
-      media_types: mediaTypes,
-      tokens_earned: poi.tokens,
-      instagram_shared: false,
-    });
+      if (text) mediaTypes.push('text');
+      if (photoFile) { mediaTypes.push('photo'); photo_url = await uploadFile(photoFile); }
+      if (videoFile) { mediaTypes.push('video'); video_url = await uploadFile(videoFile); }
+      if (audioFile) { mediaTypes.push('audio'); audio_url = await uploadFile(audioFile); }
 
-    setSavedCheckIn(checkIn);
-    setLoading(false);
-    setSuccess(true);
-    // notify parent to refresh check-ins count/tokens (without closing modal)
-    onSuccess?.({ silent: true });
+      const checkIn = await base44.entities.CheckIn.create({
+        poi_id: poi.id,
+        poi_name: poi.name,
+        poi_axis: poi.axis,
+        text_description: text,
+        photo_url,
+        video_url,
+        audio_url,
+        media_types: mediaTypes,
+        tokens_earned: baseTokens,
+        instagram_shared: false,
+      });
+
+      setSavedCheckIn(checkIn);
+      setSuccess(true);
+      onSuccess?.({ silent: true });
+    } catch (err) {
+      console.error('Erro ao salvar check-in:', err);
+      const fallbackMediaTypes = [];
+      if (text) fallbackMediaTypes.push('text');
+      if (photoFile) fallbackMediaTypes.push('photo');
+      if (videoFile) fallbackMediaTypes.push('video');
+      if (audioFile) fallbackMediaTypes.push('audio');
+      const localCheckIn = {
+        id: `local_${Date.now()}`,
+        created_by: getDeviceProfile().id,
+        author_name: getDeviceProfile().name,
+        poi_id: poi.id,
+        poi_name: poi.name,
+        poi_axis: poi.axis,
+        text_description: text,
+        photo_url: null,
+        video_url: null,
+        audio_url: null,
+        media_types: fallbackMediaTypes.length ? fallbackMediaTypes : ['text'],
+        tokens_earned: baseTokens,
+        instagram_shared: false,
+        created_date: new Date().toISOString(),
+      };
+      const current = getLocalCheckIns();
+      saveLocalCheckIns([localCheckIn, ...current]);
+      setSavedCheckIn(localCheckIn);
+      setSuccess(true);
+      setError('');
+      onSuccess?.({ silent: true, localCheckIn });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleOpenMissionInstagram = () => {
+    if (!igOnlyMission) return;
+    window.open(igOnlyMission.profileUrl, '_blank');
+    setIgWarningAcknowledged(true);
+    setShowIgMissionNotice(false);
   };
 
   const handleInstagram = async () => {
     if (savedCheckIn && !shared) {
-      const newTokens = (savedCheckIn.tokens_earned || 0) + SHARE_BONUS;
-      await base44.entities.CheckIn.update(savedCheckIn.id, {
-        instagram_shared: true,
-        tokens_earned: newTokens,
-      });
+      const newTokens = igOnlyMission ? igOnlyMission.reward : (savedCheckIn.tokens_earned || 0) + SHARE_BONUS;
+      if (!savedCheckIn.id?.startsWith('local_')) {
+        await base44.entities.CheckIn.update(savedCheckIn.id, {
+          instagram_shared: true,
+          tokens_earned: newTokens,
+        });
+      } else {
+        const current = getLocalCheckIns();
+        const updated = current.map((item) =>
+          item.id === savedCheckIn.id
+            ? { ...item, instagram_shared: true, tokens_earned: newTokens }
+            : item
+        );
+        saveLocalCheckIns(updated);
+      }
       setShared(true);
       onSuccess?.({ ...savedCheckIn, instagram_shared: true, tokens_earned: newTokens });
     }
     const shareText = encodeURIComponent(
-      `🗺️ Acabo de explorar ${poi.name} em Brasília!\n\n${poi.mission}\n\n+${poi.tokens} tokens BSB ganhos! 🏆\n\n#ExploraBSB #Brasília #${axis.name?.replace(/\s/g, '')}`
+      igOnlyMission
+        ? `📸 Missão concluída em ${poi.name}!\n\nPostei uma foto marcando ${igOnlyMission.profile} para liberar +${igOnlyMission.reward} BSB no Explora BSB!\n\n${igOnlyMission.profileUrl}\n\n#ExploraBSB #Brasília #${axis.name?.replace(/\s/g, '')}`
+        : `🗺️ Acabo de explorar ${poi.name} em Brasília!\n\n${poi.mission}\n\n+${poi.tokens} tokens BSB ganhos! 🏆\n\n#ExploraBSB #Brasília #${axis.name?.replace(/\s/g, '')}`
     );
     window.open(`https://www.instagram.com/create/story?text=${shareText}`, '_blank');
   };
@@ -132,13 +252,18 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
             <div className="flex items-center justify-center gap-2 mb-1">
               <Zap className="w-5 h-5 text-amber-400" />
               <span className="text-amber-400 font-black text-3xl">
-                +{shared ? poi.tokens + SHARE_BONUS : poi.tokens}
+                +{shared ? (igOnlyMission ? igOnlyMission.reward : poi.tokens + SHARE_BONUS) : baseTokens}
               </span>
             </div>
             <p className="text-amber-600 text-sm font-semibold">Tokens BSB ganhos!</p>
-            {shared && (
+            {shared && !igOnlyMission && (
               <p className="text-pink-400 text-xs font-bold mt-1">
                 🎉 +{SHARE_BONUS} bônus por compartilhar!
+              </p>
+            )}
+            {!shared && igOnlyMission && (
+              <p className="text-pink-400 text-xs font-bold mt-1">
+                Missão pendente: compartilhe no Instagram marcando {igOnlyMission.profile} para liberar +{igOnlyMission.reward} BSB.
               </p>
             )}
           </div>
@@ -147,17 +272,21 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
           {!shared ? (
             <div className="bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-orange-400/10 border border-pink-500/20 rounded-2xl p-4 mb-4">
               <p className="text-white font-bold text-sm text-center mb-1">
-                📸 Compartilhe e ganhe +{SHARE_BONUS} tokens BSB!
+                📸 {igOnlyMission
+                  ? `Missão Instagram: marque ${igOnlyMission.profile} e ganhe +${igOnlyMission.reward} BSB!`
+                  : `Compartilhe e ganhe +${SHARE_BONUS} tokens BSB!`}
               </p>
               <p className="text-gray-400 text-xs text-center mb-3">
-                Compartilhe no Instagram Stories e ganhe tokens de bônus.
+                {igOnlyMission
+                  ? `Poste uma foto no Instagram marcando ${igOnlyMission.profile}.`
+                  : 'Compartilhe no Instagram Stories e ganhe tokens de bônus.'}
               </p>
               <button
                 onClick={handleInstagram}
                 className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 via-purple-500 to-orange-400 text-white font-bold py-3 rounded-xl hover:brightness-110 transition-all"
               >
                 <Instagram className="w-4 h-4" />
-                Compartilhar no Instagram
+                {igOnlyMission ? 'Postar e marcar @arena_tech2026' : 'Compartilhar no Instagram'}
               </button>
             </div>
           ) : (
@@ -309,15 +438,66 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
         <div className="px-5 pb-5">
           <button
             onClick={handleSubmit}
-            disabled={loading || (!text && !photoFile && !videoFile && !audioFile)}
+            disabled={loading || (!igOnlyMission && !hasAnyContent) || isDistanceBlocked}
             className="w-full py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-black text-sm rounded-2xl disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition-all flex items-center justify-center gap-2"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
-            {loading ? 'Salvando...' : `Fazer Check-in • +${poi.tokens} BSB`}
+            {loading
+              ? 'Salvando...'
+              : igOnlyMission
+                ? 'Fazer Check-in • missão Instagram'
+                : `Fazer Check-in • +${poi.tokens} BSB`}
           </button>
-          <p className="text-gray-600 text-xs text-center mt-2">Adicione ao menos um tipo de conteúdo</p>
+          {error && <p className="text-red-400 text-xs text-center mt-2">{error}</p>}
+          {warning && <p className="text-amber-400 text-xs text-center mt-2">{warning}</p>}
+          {checkingDistance && <p className="text-gray-500 text-xs text-center mt-2">Validando sua distância até o local...</p>}
+          {!checkingDistance && distanceMeters !== null && (
+            <p className={`text-xs text-center mt-2 ${isWithinAllowedDistance ? 'text-emerald-400' : 'text-red-400'}`}>
+              Você está a {distanceMeters}m do ponto. Check-in permitido até {CHECKIN_MAX_DISTANCE_METERS}m.
+            </p>
+          )}
+          {!checkingDistance && geoError && <p className="text-red-400 text-xs text-center mt-2">{geoError}</p>}
+          {!checkingDistance && !isWithinAllowedDistance && (
+            <button
+              onClick={validateDistance}
+              className="mt-2 w-full py-2.5 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-xl hover:bg-amber-500/20 transition-colors"
+            >
+              Atualizar localização
+            </button>
+          )}
+          {igOnlyMission && !photoFile && (
+            <p className="text-gray-600 text-xs text-center mt-2">Para esta missão, adicione uma foto para continuar.</p>
+          )}
+          {!igOnlyMission && !hasAnyContent && <p className="text-gray-600 text-xs text-center mt-2">Adicione ao menos um tipo de conteúdo</p>}
         </div>
       </div>
+
+      {showIgMissionNotice && igOnlyMission && (
+        <div className="absolute inset-0 z-[110] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-sm card-glass rounded-3xl border border-pink-500/30 p-5">
+            <p className="text-pink-400 text-xs font-black uppercase tracking-wider mb-2">Missão obrigatória</p>
+            <h3 className="text-white font-black text-xl leading-tight mb-2">Poste no Instagram para liberar +{igOnlyMission.reward} BSB</h3>
+            <p className="text-gray-300 text-sm leading-relaxed mb-4">
+              Para pontuar no {poi.name}, publique uma foto e marque <span className="text-pink-400 font-bold">{igOnlyMission.profile}</span>.
+            </p>
+            <div className="space-y-2">
+              <button
+                onClick={handleOpenMissionInstagram}
+                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 via-purple-500 to-orange-400 text-white font-bold py-3 rounded-xl hover:brightness-110 transition-all"
+              >
+                <Instagram className="w-4 h-4" />
+                Ir para o Instagram
+              </button>
+              <button
+                onClick={() => { setIgWarningAcknowledged(true); setShowIgMissionNotice(false); }}
+                className="w-full py-2.5 text-gray-400 text-sm font-semibold hover:text-gray-200 transition-colors"
+              >
+                Já entendi, continuar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

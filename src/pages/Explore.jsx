@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Map, List, Filter, Zap, Search, X, Heart, CheckCircle2, SlidersHorizontal } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { getLocalCheckIns, getDeviceProfile } from '@/lib/localProfile';
 import { POIS, AXES } from '../components/shared/poisData';
 import ExploreMap from '../components/explore/ExploreMap';
 import PoiCard from '../components/explore/PoiCard';
@@ -40,11 +41,16 @@ export default function Explore() {
   }, []);
 
   useEffect(() => {
-    base44.auth.me().then(setUser).catch(() => {});
+    base44.auth.me().then(setUser).catch(() => {
+      const localProfile = getDeviceProfile();
+      setUser({ full_name: localProfile.name, id: localProfile.id, is_guest: true });
+    });
   }, []);
 
   useEffect(() => {
-    base44.entities.CheckIn.list().then(setCheckIns).catch(() => {});
+    base44.entities.CheckIn.list().then(setCheckIns).catch(() => {
+      setCheckIns(getLocalCheckIns());
+    });
   }, [refreshKey]);
 
   const visitedIds = new Set(checkIns.map((c) => c.poi_id));
@@ -91,6 +97,9 @@ export default function Explore() {
   };
 
   const handleCheckInSuccess = (result) => {
+    if (result?.localCheckIn) {
+      setCheckIns((prev) => [result.localCheckIn, ...prev]);
+    }
     setRefreshKey((k) => k + 1);
     // if silent (called mid-modal), keep the modal open
     if (!result?.silent) {

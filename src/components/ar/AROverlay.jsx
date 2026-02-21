@@ -6,6 +6,7 @@ import AR3DModel from './AR3DModel';
 import ARCompass from './ARCompass';
 import ARTreasureHunt from './ARTreasureHunt';
 import { base44 } from '@/api/base44Client';
+import { CHECKIN_MAX_DISTANCE_METERS, validateCheckInProximity } from '@/lib/checkInDistance';
 
 const SCAN_DURATION = 3500;
 
@@ -100,6 +101,13 @@ export default function AROverlay({ poi, onClose, onCheckInSuccess, nextPoi = nu
   };
 
   const saveCheckIn = async () => {
+    const proximity = await validateCheckInProximity(poi, CHECKIN_MAX_DISTANCE_METERS);
+    if (!proximity.ok) {
+      setError(proximity.error || `Check-in permitido somente em até ${CHECKIN_MAX_DISTANCE_METERS}m.`);
+      setPhase(capturedImage ? 'captured' : 'detected');
+      return;
+    }
+
     setPhase('saving');
     let photo_url;
     if (capturedImage) {
@@ -313,6 +321,11 @@ export default function AROverlay({ poi, onClose, onCheckInSuccess, nextPoi = nu
 
           <div className="absolute bottom-0 left-0 right-0 p-4">
             <div className="bg-black/75 backdrop-blur-md rounded-3xl p-4 border border-white/10 space-y-2.5">
+              {error && (
+                <p className="text-red-400 text-xs text-center bg-red-500/10 border border-red-500/20 rounded-xl py-2 px-3">
+                  {error}
+                </p>
+              )}
               <p className="text-emerald-400 font-bold text-sm text-center flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-4 h-4" /> Local detectado com sucesso!
               </p>
@@ -341,6 +354,11 @@ export default function AROverlay({ poi, onClose, onCheckInSuccess, nextPoi = nu
         <div className="absolute inset-0">
           <div className="absolute bottom-0 left-0 right-0 p-4">
             <div className="bg-black/85 backdrop-blur-md rounded-3xl p-5 border border-white/10 space-y-3">
+              {error && (
+                <p className="text-red-400 text-xs text-center bg-red-500/10 border border-red-500/20 rounded-xl py-2 px-3">
+                  {error}
+                </p>
+              )}
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                 <p className="text-white font-black">Foto AR capturada!</p>

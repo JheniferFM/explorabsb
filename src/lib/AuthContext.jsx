@@ -47,6 +47,16 @@ export const AuthProvider = ({ children }) => {
         setIsLoadingPublicSettings(false);
       } catch (appError) {
         console.error('App state check failed:', appError);
+
+        if (appError.status === 404 || appError.data?.detail === 'App not found' || appError.message === 'App not found') {
+          setAuthError({
+            type: 'app_not_found',
+            message: 'App not found'
+          });
+          setIsLoadingPublicSettings(false);
+          setIsLoadingAuth(false);
+          return;
+        }
         
         // Handle app-level errors
         if (appError.status === 403 && appError.data?.extra_data?.reason) {

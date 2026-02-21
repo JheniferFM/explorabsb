@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { X, Zap, Loader2, Search, CheckCircle2, Trophy } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { CHECKIN_MAX_DISTANCE_METERS, validateCheckInProximity } from '@/lib/checkInDistance';
 
 // Treasure hunt items per POI
 export const TREASURE_ITEMS = {
@@ -106,6 +107,12 @@ export default function ARTreasureHunt({ poi, onClose, onFound }) {
   };
 
   const handleClaim = async () => {
+    const proximity = await validateCheckInProximity(poi, CHECKIN_MAX_DISTANCE_METERS);
+    if (!proximity.ok) {
+      setError(proximity.error || `Check-in permitido somente em até ${CHECKIN_MAX_DISTANCE_METERS}m.`);
+      return;
+    }
+
     setPhase('saving');
     await base44.entities.CheckIn.create({
       poi_id: poi.id,
@@ -217,6 +224,11 @@ export default function ARTreasureHunt({ poi, onClose, onFound }) {
       {/* FOUND */}
       {phase === 'found' && (
         <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+          {error && (
+            <p className="text-red-400 text-xs mb-3 bg-red-500/10 border border-red-500/20 rounded-xl py-2 px-3 max-w-xs">
+              {error}
+            </p>
+          )}
           <div className="text-7xl mb-4" style={{ animation: 'celebrate 0.6s ease-out forwards', filter: 'drop-shadow(0 0 30px gold)' }}>
             {item?.emoji || '💎'}
           </div>

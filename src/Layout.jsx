@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Home, Map, User, Compass, Zap, Gift, Trophy, Swords, Route } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { useAuth } from '@/lib/AuthContext';
+import { getLocalTokens } from '@/lib/localProfile';
 import ARProximityBanner from './components/ar/ARProximityBanner';
 import AROverlay from './components/ar/AROverlay.jsx';
 
@@ -20,13 +22,24 @@ const navItems = [
 export default function Layout({ children, currentPageName }) {
   const [tokens, setTokens] = useState(0);
   const [arPoi, setArPoi] = useState(null); // POI currently open in AR
+  const { user, isAuthenticated } = useAuth();
+
+  const isOwnedByUser = (checkIn, currentUser) => {
+    const ownerFields = [checkIn?.created_by, checkIn?.user_email, checkIn?.author_email, checkIn?.created_by_email];
+    return ownerFields.some((owner) => owner && (owner === currentUser?.email || owner === currentUser?.id));
+  };
 
   useEffect(() => {
     base44.entities.CheckIn.list().then((checkIns) => {
-      const total = checkIns.reduce((sum, c) => sum + (c.tokens_earned || 0), 0);
-      setTokens(total);
-    }).catch(() => {});
-  }, [currentPageName]);
+      const scopedCheckIns = isAuthenticated && user
+        ? checkIns.filter((c) => isOwnedByUser(c, user))
+        : [];
+      const total = scopedCheckIns.reduce((sum, c) => sum + (c.tokens_earned || 0), 0);
+      setTokens(isAuthenticated ? total : getLocalTokens());
+    }).catch(() => {
+      if (!isAuthenticated) setTokens(getLocalTokens());
+    });
+  }, [currentPageName, isAuthenticated, user]);
 
   const isLanding = currentPageName === 'Landing';
   if (isLanding) return <>{children}</>;
