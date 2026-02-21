@@ -53,10 +53,11 @@ function FitBounds({ pois }) {
 
 export default function ExploreMap({ pois, visitedIds, onPoiClick, suggestedRoute }) {
   return (
+    <div style={{ height: '100%', width: '100%', borderRadius: '16px', overflow: 'hidden' }}>
     <MapContainer
       center={[-15.7998, -47.8646]}
       zoom={13}
-      style={{ height: '100%', width: '100%', borderRadius: '16px' }}
+      style={{ height: '100%', width: '100%' }}
       className="z-0"
     >
       <TileLayer
