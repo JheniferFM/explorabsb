@@ -203,6 +203,11 @@ export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, 
           />
         </div>
 
+        {/* Share modal */}
+        {showShare && (
+          <ShareModal type="poi" data={poi} onClose={() => setShowShare(false)} />
+        )}
+
         {/* CTA */}
         <div className="px-5 pb-6 pt-1">
           <button
