@@ -106,5 +106,6 @@ export default function ExploreMap({ pois, visitedIds, onPoiClick, suggestedRout
         );
       })}
     </MapContainer>
+    </div>
   );
 }
