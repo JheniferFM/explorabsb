@@ -46,12 +46,11 @@ export default function PoiNotes({ poiId, poiName, poiAxis, initialNote, onSave 
     if (isEligible(text)) {
       const rewarded = getRewarded();
       if (!rewarded.includes(poiId)) {
-        try {
-          await base44.entities.CheckIn.create({
+        await base44.entities.CheckIn.create({
             poi_id: poiId,
-            poi_name: '',
-            poi_axis: 'cultural',
-            text_description: `Nota pessoal registrada`,
+            poi_name: poiName || poiId,
+            poi_axis: poiAxis || 'cultural',
+            text_description: `Nota pessoal registrada em ${poiName || poiId}`,
             media_types: ['text'],
             tokens_earned: BONUS_TOKENS,
           });
@@ -59,7 +58,6 @@ export default function PoiNotes({ poiId, poiName, poiAxis, initialNote, onSave 
           localStorage.setItem(REWARDED_KEY, JSON.stringify(updated));
           setTokenAwarded(true);
           setTimeout(() => setTokenAwarded(false), 3000);
-        } catch {}
       }
     }
   };
