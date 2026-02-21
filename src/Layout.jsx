@@ -50,6 +50,10 @@ export default function Layout({ children, currentPageName }) {
         }
         .leaflet-container { background: #1f2937 !important; }
         .leaflet-control-zoom a { background: #1f2937 !important; color: #f3f4f6 !important; border-color: #374151 !important; }
+        .leaflet-tile-pane { opacity: 1 !important; }
+        .leaflet-popup-content-wrapper { background: #111827 !important; border: 1px solid rgba(255,255,255,0.1) !important; border-radius: 12px !important; box-shadow: 0 4px 20px rgba(0,0,0,0.6) !important; padding: 0 !important; }
+        .leaflet-popup-content { margin: 0 !important; }
+        .leaflet-popup-tip { background: #111827 !important; }
         @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
         .float-anim { animation: float 3s ease-in-out infinite; }
         @keyframes shimmer { 0% { opacity: 0.7; } 50% { opacity: 1; } 100% { opacity: 0.7; } }
