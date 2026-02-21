@@ -48,6 +48,7 @@
  * The mainPage value must match a key in the PAGES object exactly.
  */
 import Challenges from './pages/Challenges';
+import Explore from './pages/Explore';
 import Home from './pages/Home';
 import Landing from './pages/Landing';
 import Leaderboard from './pages/Leaderboard';
@@ -55,13 +56,13 @@ import Missions from './pages/Missions';
 import Partners from './pages/Partners';
 import Profile from './pages/Profile';
 import Rewards from './pages/Rewards';
-import Explore from './pages/Explore';
 import Routes from './pages/Routes';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "Challenges": Challenges,
+    "Explore": Explore,
     "Home": Home,
     "Landing": Landing,
     "Leaderboard": Leaderboard,
@@ -69,7 +70,6 @@ export const PAGES = {
     "Partners": Partners,
     "Profile": Profile,
     "Rewards": Rewards,
-    "Explore": Explore,
     "Routes": Routes,
 }
 

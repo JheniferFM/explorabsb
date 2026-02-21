@@ -19,6 +19,9 @@ export default function Explore() {
   const [wishlist, setWishlist] = useState(() => {
     try { return JSON.parse(localStorage.getItem('bsb_wishlist') || '[]'); } catch { return []; }
   });
+  const [favorites, setFavorites] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('bsb_favorites') || '[]'); } catch { return []; }
+  });
   const [selectedAxis, setSelectedAxis] = useState('all');
   const [search, setSearch] = useState('');
   const [selectedPoi, setSelectedPoi] = useState(null);
