@@ -142,17 +142,9 @@ export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, 
             </div>
           )}
 
-          {/* SDG Block */}
-          {sdg && (
-            <div className={`rounded-2xl p-4 border ${sdg.bgClass} ${sdg.borderClass}`}>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xl">{sdg.icon}</span>
-                <div>
-                  <p className={`text-xs font-black ${sdg.textClass}`}>ODS {sdg.number}</p>
-                  <p className="text-white/60 text-xs">{sdg.name}</p>
-                </div>
-              </div>
-            </div>
+          {/* SDG Block educativo */}
+          {poi.sdg && (
+            <PoiSdgBlock sdg={poi.sdg} onTokensEarned={handleQuizTokens} />
           )}
 
           {/* Navigation buttons */}
