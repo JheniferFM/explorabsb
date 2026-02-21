@@ -89,6 +89,20 @@ export default function Layout({ children, currentPageName }) {
         {children}
       </main>
 
+      {/* AR Proximity Banner — global, appears near AR-enabled POIs */}
+      {!arPoi && (
+        <ARProximityBanner onOpenAR={(poi) => setArPoi(poi)} />
+      )}
+
+      {/* AR Overlay */}
+      {arPoi && (
+        <AROverlay
+          poi={arPoi}
+          onClose={() => setArPoi(null)}
+          onCheckInSuccess={() => { setArPoi(null); setTokens((t) => t + (arPoi.tokens || 0)); }}
+        />
+      )}
+
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 bg-gray-950/95 backdrop-blur-md border-t border-white/5">
         <div className="max-w-6xl mx-auto px-2">
