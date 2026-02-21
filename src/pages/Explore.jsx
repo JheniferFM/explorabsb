@@ -45,6 +45,7 @@ export default function Explore() {
   const visitedIds = new Set(checkIns.map((c) => c.poi_id));
   const sharedIds = new Set(checkIns.filter((c) => c.instagram_shared).map((c) => c.poi_id));
   const wishlistSet = new Set(wishlist);
+  const favoritesSet = new Set(favorites);
 
   const toggleWishlist = useCallback((poiId) => {
     setWishlist((prev) => {
