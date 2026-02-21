@@ -1,4 +1,4 @@
-export const CHECKIN_MAX_DISTANCE_METERS = 300;
+export const CHECKIN_MAX_DISTANCE_METERS = 500;
 
 const toRad = (value) => (value * Math.PI) / 180;
 
@@ -56,7 +56,7 @@ export function validateCheckInProximity(poi, maxDistanceMeters = CHECKIN_MAX_DI
         resolve({
           ok: false,
           distanceMeters: null,
-          error: 'Ative a localização para validar check-in em até 300m do local.',
+          error: `Ative a localização para validar check-in em até ${maxDistanceMeters}m do local.`,
         });
       },
       {

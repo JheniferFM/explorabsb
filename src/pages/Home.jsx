@@ -11,18 +11,28 @@ import OnboardingTutorial from '../components/onboarding/OnboardingTutorial';
 
 const ONBOARDING_KEY = 'bsb_onboarding_done';
 
+const normalizeCheckIns = (payload) => {
+  if (Array.isArray(payload)) return payload;
+  if (Array.isArray(payload?.items)) return payload.items;
+  if (Array.isArray(payload?.results)) return payload.results;
+  return [];
+};
+
 export default function Home() {
   const [checkIns, setCheckIns] = useState([]);
   const [user, setUser] = useState(null);
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const heroVideoSrc = 'https://www.youtube.com/embed/X-FXTAakciw?start=45&autoplay=1&mute=1&controls=0&loop=1&playlist=X-FXTAakciw&modestbranding=1&rel=0';
 
   useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {
       const localProfile = getDeviceProfile();
       setUser({ full_name: localProfile.name, id: localProfile.id, is_guest: true });
     });
-    base44.entities.CheckIn.list('-created_date', 5).then(setCheckIns).catch(() => {
-      setCheckIns(getLocalCheckIns().slice(0, 5));
+    base44.entities.CheckIn.list('-created_date', 5).then((result) => {
+      setCheckIns(normalizeCheckIns(result));
+    }).catch(() => {
+      setCheckIns(normalizeCheckIns(getLocalCheckIns().slice(0, 5)));
     });
     // Show onboarding only once for new users
     const done = localStorage.getItem(ONBOARDING_KEY);
@@ -51,14 +61,25 @@ export default function Home() {
     <div className="max-w-xl mx-auto px-4 py-6 space-y-6">
       {showOnboarding && <OnboardingTutorial onDismiss={dismissOnboarding} />}
       {/* Hero */}
-      <div className="relative overflow-hidden rounded-3xl p-6 border border-white/10"
-        style={{
-          backgroundImage: 'linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(17,5,40,0.92) 100%), url(https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69989d224cb7d6390e709599/9c69bb7f0_FotoBrasilia.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}>
+      <div className="relative overflow-hidden rounded-3xl p-6 border border-white/10 md:min-h-[520px] md:p-10 md:flex md:items-end">
+        <div
+          className="absolute inset-0 md:hidden"
+          style={{
+            backgroundImage: 'url(/hero-mobile.gif)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+        <iframe
+          className="absolute inset-0 hidden md:block w-full h-full"
+          src={heroVideoSrc}
+          title="Explora BSB Banner"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/35 to-[rgba(17,5,40,0.92)]" />
         <div className="absolute top-0 right-0 w-40 h-40 rounded-full bg-amber-500/10 blur-3xl" />
-        <div className="relative">
+        <div className="relative md:max-w-2xl">
           <span className="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-400 text-xs font-bold px-3 py-1 rounded-full mb-3 border border-amber-500/30">
             <Flame className="w-3 h-3" /> Bem-vindo ao Explora BSB
           </span>

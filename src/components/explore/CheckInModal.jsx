@@ -111,22 +111,22 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
     return file_url;
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async ({ fromInstagramClick = false } = {}) => {
     if (checkingDistance) {
       setError('Validando sua localização. Tente novamente em instantes.');
       return;
     }
 
     if (!isWithinAllowedDistance) {
-      setError(
-        distanceMeters === null
-          ? 'Não foi possível confirmar sua localização. Ative o GPS para continuar.'
-          : `Você está a ${distanceMeters}m. O check-in só é permitido em até ${CHECKIN_MAX_DISTANCE_METERS}m.`
-      );
+      if (distanceMeters === null) {
+        setError('Não foi possível confirmar sua localização. Ative o GPS para continuar.');
+      } else {
+        setError('');
+      }
       return;
     }
 
-    if (igOnlyMission && !igWarningAcknowledged) {
+    if (igOnlyMission && !igWarningAcknowledged && !fromInstagramClick) {
       setWarning(`Antes de concluir: para ganhar os +${igOnlyMission.reward} BSB, você precisa postar a foto no Instagram marcando ${igOnlyMission.profile}.`);
       setShowIgMissionNotice(true);
       return;
@@ -146,6 +146,8 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
     setWarning('');
 
     try {
+      const instagramSharedByMission = igOnlyMission && (igWarningAcknowledged || fromInstagramClick);
+      const tokensEarned = instagramSharedByMission ? igOnlyMission.reward : baseTokens;
       const mediaTypes = [];
       let photo_url, video_url, audio_url;
 
@@ -163,15 +165,18 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
         video_url,
         audio_url,
         media_types: mediaTypes,
-        tokens_earned: baseTokens,
-        instagram_shared: false,
+        tokens_earned: tokensEarned,
+        instagram_shared: instagramSharedByMission,
       });
 
       setSavedCheckIn(checkIn);
+      setShared(Boolean(checkIn.instagram_shared));
       setSuccess(true);
       onSuccess?.({ silent: true });
     } catch (err) {
       console.error('Erro ao salvar check-in:', err);
+      const instagramSharedByMission = igOnlyMission && (igWarningAcknowledged || fromInstagramClick);
+      const tokensEarned = instagramSharedByMission ? igOnlyMission.reward : baseTokens;
       const fallbackMediaTypes = [];
       if (text) fallbackMediaTypes.push('text');
       if (photoFile) fallbackMediaTypes.push('photo');
@@ -189,13 +194,14 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
         video_url: null,
         audio_url: null,
         media_types: fallbackMediaTypes.length ? fallbackMediaTypes : ['text'],
-        tokens_earned: baseTokens,
-        instagram_shared: false,
+        tokens_earned: tokensEarned,
+        instagram_shared: instagramSharedByMission,
         created_date: new Date().toISOString(),
       };
       const current = getLocalCheckIns();
       saveLocalCheckIns([localCheckIn, ...current]);
       setSavedCheckIn(localCheckIn);
+      setShared(Boolean(localCheckIn.instagram_shared));
       setSuccess(true);
       setError('');
       onSuccess?.({ silent: true, localCheckIn });
@@ -204,11 +210,13 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
     }
   };
 
-  const handleOpenMissionInstagram = () => {
+  const handleOpenMissionInstagram = async () => {
     if (!igOnlyMission) return;
     window.open(igOnlyMission.profileUrl, '_blank');
     setIgWarningAcknowledged(true);
     setShowIgMissionNotice(false);
+    setWarning('');
+    await handleSubmit({ fromInstagramClick: true });
   };
 
   const handleInstagram = async () => {
@@ -437,7 +445,7 @@ export default function CheckInModal({ poi, onClose, onSuccess }) {
         {/* Submit */}
         <div className="px-5 pb-5">
           <button
-            onClick={handleSubmit}
+            onClick={() => handleSubmit()}
             disabled={loading || (!igOnlyMission && !hasAnyContent) || isDistanceBlocked}
             className="w-full py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-black text-sm rounded-2xl disabled:opacity-40 disabled:cursor-not-allowed hover:brightness-110 transition-all flex items-center justify-center gap-2"
           >

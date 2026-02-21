@@ -14,6 +14,13 @@ const VIEW_TABS = [
   { id: 'list', icon: List, label: 'Lista' },
 ];
 
+const normalizeCheckIns = (payload) => {
+  if (Array.isArray(payload)) return payload;
+  if (Array.isArray(payload?.items)) return payload.items;
+  if (Array.isArray(payload?.results)) return payload.results;
+  return [];
+};
+
 export default function Explore() {
   const [view, setView] = useState('map');
   const [user, setUser] = useState(null);
@@ -48,8 +55,10 @@ export default function Explore() {
   }, []);
 
   useEffect(() => {
-    base44.entities.CheckIn.list().then(setCheckIns).catch(() => {
-      setCheckIns(getLocalCheckIns());
+    base44.entities.CheckIn.list().then((result) => {
+      setCheckIns(normalizeCheckIns(result));
+    }).catch(() => {
+      setCheckIns(normalizeCheckIns(getLocalCheckIns()));
     });
   }, [refreshKey]);
 
@@ -229,6 +238,7 @@ export default function Explore() {
               pois={filteredPois}
               visitedIds={visitedIds}
               onPoiClick={handlePoiClick}
+              suggestedRoute={[]}
             />
           </div>
         </div>
