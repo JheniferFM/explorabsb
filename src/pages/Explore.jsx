@@ -40,6 +40,10 @@ export default function Explore() {
   }, []);
 
   useEffect(() => {
+    base44.auth.me().then(setUser).catch(() => {});
+  }, []);
+
+  useEffect(() => {
     base44.entities.CheckIn.list().then(setCheckIns).catch(() => {});
   }, [refreshKey]);
 
