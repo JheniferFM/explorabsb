@@ -43,6 +43,7 @@ export default function Home() {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-6 space-y-6">
+      {showOnboarding && <OnboardingTutorial onDismiss={dismissOnboarding} />}
       {/* Hero */}
       <div className="relative overflow-hidden rounded-3xl p-6 bg-gradient-to-br from-amber-600/30 via-violet-600/20 to-gray-900 border border-white/10">
         <div className="absolute top-0 right-0 w-40 h-40 rounded-full bg-amber-500/10 blur-3xl" />
