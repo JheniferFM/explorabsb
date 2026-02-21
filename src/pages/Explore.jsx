@@ -54,6 +54,14 @@ export default function Explore() {
     });
   }, []);
 
+  const toggleFavorite = useCallback((poiId) => {
+    setFavorites((prev) => {
+      const next = prev.includes(poiId) ? prev.filter((id) => id !== poiId) : [...prev, poiId];
+      localStorage.setItem('bsb_favorites', JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
   const filteredPois = POIS.filter((poi) => {
     if (selectedAxis !== 'all' && poi.axis !== selectedAxis) return false;
     if (search && !poi.name.toLowerCase().includes(search.toLowerCase()) && !poi.description.toLowerCase().includes(search.toLowerCase())) return false;
