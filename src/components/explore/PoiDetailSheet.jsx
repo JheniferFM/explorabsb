@@ -219,6 +219,8 @@ export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, 
           {/* Personal note */}
           <PoiNotes
             poiId={poi.id}
+            poiName={poi.name}
+            poiAxis={poi.axis}
             initialNote={notes[poi.id] || ''}
             onSave={saveNote}
           />
