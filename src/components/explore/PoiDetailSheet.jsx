@@ -19,6 +19,7 @@ export default function PoiDetailSheet({ poi, isVisited, isWishlisted, onClose, 
   const sdg = SDG_INFO[poi.sdg];
   const hasAR = AR_ENABLED_POIS.has(poi.id);
   const [notes, setNotes] = useState(getNotes);
+  const [showShare, setShowShare] = useState(false);
   const quizQuestions = POI_QUIZZES[poi.id] || null;
   const audioGuide = POI_AUDIO_GUIDES[poi.id] || null;
 
